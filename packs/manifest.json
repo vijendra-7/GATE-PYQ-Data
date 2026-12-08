@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-08T03:54:32Z",
+  "branches": {
+    "CS": {
+      "branch": "CS",
+      "version": 1,
+      "zip_filename": "cs_diagrams.zip",
+      "zip_url": "https://raw.githubusercontent.com/vijendra-7/GATE-PYQ-Data/main/packs/cs_diagrams.zip",
+      "image_count": 587,
+      "url_count": 588,
+      "uncompressed_bytes": 13143838,
+      "zip_size_bytes": 11450476,
+      "sha256": "8ddc5c99963d805ffaaacc83f78fccd805e99e2d1d396eab041b4354e4b94448"
+    },
+    "DA": {
+      "branch": "DA",
+      "version": 1,
+      "zip_filename": "da_diagrams.zip",
+      "zip_url": "https://raw.githubusercontent.com/vijendra-7/GATE-PYQ-Data/main/packs/da_diagrams.zip",
+      "image_count": 23,
+      "url_count": 23,
+      "uncompressed_bytes": 114052,
+      "zip_size_bytes": 114007,
+      "sha256": "7aa39525eff202a16097f1e32420f051874764d57f5e2a29fb2dc649dd607972"
+    },
+    "CE": {
+      "branch": "CE",
+      "version": 1,
+      "zip_filename": "ce_diagrams.zip",
+      "zip_url": "https://raw.githubusercontent.com/vijendra-7/GATE-PYQ-Data/main/packs/ce_diagrams.zip",
+      "image_count": 1317,
+      "url_count": 1317,
+      "uncompressed_bytes": 16155087,
+      "zip_size_bytes": 15484142,
+      "sha256": "cecf67ee66882c09b4c86388c38f65f8f368119dde1408be0e859da964476c85"
+    }
+  }
+}
