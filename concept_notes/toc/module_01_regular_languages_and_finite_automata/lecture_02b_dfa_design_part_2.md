@@ -41,7 +41,7 @@ Alphabet size ≥ 2 doesn't change state count (all non-a symbols share one dead
 
 ## 3. k-th Symbol from Right is "a"
 
-You never know when the string will end — so the DFA must remember the **exact last `k` symbols** seen so far.
+You never know when the string will end — so the [[DFA]] must remember the **exact last `k` symbols** seen so far.
 
 ```figure
 id: dfa_2nd_from_right_a
@@ -92,7 +92,7 @@ Don't confuse ∅ (0 strings, 1 state) with {ε} (1 string, 2 states).
 
 ## 5. Unary Alphabet Trap (`Σ = {a}`)
 
-Because we get so used to binary strings, unary alphabet questions easily cause careless mistakes.
+Because we get so used to binary strings, unary [[Alphabet]] questions easily cause careless mistakes.
 
 | Language | `|Σ| ≥ 2` | Unary `|Σ| = 1` |
 | :--- | :--- | :--- |
@@ -110,7 +110,7 @@ For "does NOT contain" languages, design the positive DFA first, then flip accep
 
 `M̄ = (Q, Σ, δ, q₀, Q − F)`
 
-If **M** is the **minimal DFA** for `L`, then **M̄** is guaranteed to be the **minimal DFA for `L̄`** (same state count!).
+If **M** is the **[[Minimal DFA]]** for `L`, then **M̄** is guaranteed to be the **minimal DFA for `L̄`** (same state count!).
 
 - **Does NOT contain `abb`:** flip mDFA for *contains `abb`* → **`4` states**.
 - **GATE CSE 1993 (no 3 consecutive `b`'s):** flip mDFA for *contains `bbb`* → **`4` states**.
