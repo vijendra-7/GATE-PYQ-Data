@@ -1,6 +1,6 @@
 ## 1. At Least & At Most k Symbols
 
-Basic counting DFAs over `Σ = {a, b}` — notice how *at most* adds a dead state.
+Basic counting DFAs over `Σ = {a, b}` — notice how *at most* adds a [[Dead State]].
 
 | Language | States | Accepting (F) |
 | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ Always check |Σ| first before applying any k-th symbol formula!
 
 ## 6. Complement of a DFA (`L̄`)
 
-For "does NOT contain" languages, design the positive DFA first, then flip accepting and non-accepting states.
+For "does NOT contain" languages, design the positive DFA first, then flip accepting and non-[[Accepting State|accepting states]].
 
 `M̄ = (Q, Σ, δ, q₀, Q − F)`
 
