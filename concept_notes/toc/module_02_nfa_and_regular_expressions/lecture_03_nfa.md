@@ -1,6 +1,6 @@
 ## 1. NFA 5-Tuple & Differences vs DFA
 
-An NFA is a 5-tuple `M = (Q, Σ, δ, q₀, F)` — identical to a DFA except for its transition function `δ`.
+An [[NFA]] is a 5-tuple `M = (Q, Σ, δ, q₀, F)` — identical to a [[DFA]] except for its transition function `δ`.
 
 | Feature | DFA | NFA / ε-NFA |
 | :--- | :--- | :--- |
