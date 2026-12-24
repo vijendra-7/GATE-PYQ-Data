@@ -1,6 +1,6 @@
 ## 1. What Is Byte Ordering (Endianness)?
 
-Endianness defines which byte of a **multi-byte primitive value** goes at the **lowest memory address** in byte-addressable memory.
+Endianness defines which byte of a **multi-byte primitive value** goes at the **lowest memory address** in [[Byte-Addressable]] memory.
 
 ```figure
 id: endianness_layout
