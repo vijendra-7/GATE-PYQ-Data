@@ -54,7 +54,7 @@ Always split expansion cleanly into horizontal (N / W chips per bank) × vertica
 
 ## 4. 1G × 32 Memory from 32M × 16 Chips
 
-Word-addressable design — five classic exam sub-questions solved step by step.
+[[Word-Addressable]] design — five classic exam sub-questions solved step by step.
 
 | Sub-question | Calculation | Answer |
 | :--- | :--- | :--- |
@@ -90,7 +90,7 @@ Total chips = (256K × 8 bits) / (32K × 1 bit) = 64 chips.
 
 ## 6. Address Map: 4K×8 → 32K×16
 
-**16 chips** (`2` horiz × `8` vert) · **15 addr lines** (`A14..A0`) · **3×8 active-low decoder**.
+**16 chips** (`2` horiz × `8` vert) · **15 addr lines** (`A14..A0`) · **3×8 [[Active-Low Control|active-low]] decoder**.
 
 | Row | High-Order (`A14..A12`) | Low-Order (`A2..A0`) |
 | :--- | :--- | :--- |
