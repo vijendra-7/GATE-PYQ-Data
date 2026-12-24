@@ -5,8 +5,8 @@ Each [[DFA]] state represents a **subset `S ⊆ Q`** of [[NFA]] states. Two auto
 - **DFA → NFA:** do nothing (every DFA is already an NFA).
 - **Initial state:** `ε-closure(q₀)` (or just `{q₀}` without `ε`-moves).
 - **Transition on `a`:** follow all `a`-edges from `q ∈ S`, then take **`ε-closure`**.
-- **Dead state:** if result is `∅`, add trap state `∅` looping on all `a ∈ Σ`.
-- **Accepting states:** any subset `S` with **`S ∩ F ≠ ∅`**.
+- **[[Dead State]]:** if result is `∅`, add trap state `∅` looping on all `a ∈ Σ`.
+- **[[Accepting State|Accepting states]]:** any subset `S` with **`S ∩ F ≠ ∅`**.
 
 ```summary
 Exam tip: if GATE asks for a minimal DFA, skip subset construction — identify L(N) and draw the minimal DFA directly!
