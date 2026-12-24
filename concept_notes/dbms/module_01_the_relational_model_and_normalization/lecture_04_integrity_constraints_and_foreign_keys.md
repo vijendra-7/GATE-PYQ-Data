@@ -1,6 +1,6 @@
 ## 1. Integrity Constraints Overview
 
-Defined on the **schema (DDL)** and enforced by the DBMS **at runtime**. An instance satisfying all ICs is a *legal instance*.
+Defined on the **schema ([[DDL]])** and enforced by the DBMS **at runtime**. An instance satisfying all ICs is a *legal instance*.
 
 | IC Type | Rule / Example |
 | :--- | :--- |
@@ -33,7 +33,7 @@ If S references R AND R references S, which table is referencing vs referenced d
 
 - `FOREIGN KEY (B, C) REFERENCES S(D, E)` ⇒ `dom(B) = dom(D)`, `dom(C) = dom(E)`.
 - `FOREIGN KEY (sid) REFERENCES Students` — omitting columns defaults to the **PK of `Students`**.
-- Must list target columns when referencing a non-PK Candidate Key (`UNIQUE`).
+- Must list target columns when referencing a non-PK [[Candidate Key]] (`UNIQUE`).
 - **1 composite FK** `(B,C) → S(D,E)` checks the pair together; **2 separate FKs** check columns independently.
 - Referencing a non-key attribute is **illegal**.
 
