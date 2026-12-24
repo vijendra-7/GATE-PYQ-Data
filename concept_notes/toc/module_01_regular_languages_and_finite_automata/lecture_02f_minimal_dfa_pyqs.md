@@ -24,7 +24,7 @@ Always drop unreachable states first; when ε is excluded from multiples of n, m
 
 ## 2. Minimizing to a Unique Minimal DFA
 
-**GATE CSE 2011 · Q45:** Find the minimal DFA equivalent to `D` (over `{a, b}`).
+**GATE CSE 2011 · Q45:** Find the [[Minimal DFA]] equivalent to `D` (over `{a, b}`).
 
 ```figure
 id: mdfa_cse_2011_q45
@@ -45,7 +45,7 @@ Answer: A (4 states, unique). L(D) = strings starting with a or ba. Other option
 
 ### Q1 · GATE CSE 2017 Set 2 · Q25
 
-Minimal DFA states for `L = {w₁ a w₂ | |w₁| = 2, |w₂| ≥ 3}` over `{a, b}`?
+Minimal [[DFA]] states for `L = {w₁ a w₂ | |w₁| = 2, |w₂| ≥ 3}` over `{a, b}`?
 
 - Translation: **3rd symbol must be `'a'`** and total length `≥ 6` (`a, b` fill positions 1–2; `'a'` required at position 3 — `'b'` goes to **dead state**; then 3 more symbols to reach the accepting self-loop).
 - Path: `q₀ → q₁ → q₂ → q₃ → q₄ → q₅ → q₆(F)` + `dead` = **`8` states**.
@@ -158,7 +158,7 @@ b | (00→q: 0, 01→01: 1, 10→11: 0, 11→10: 0) | Check row 01: last two sym
 
 ### GATE CSE 2008 · Q49 (`Z × Y`)
 
-When no operation is specified, product automaton defaults to **intersection (∩)**. State map: `P=(Z₁,Y₁)`, `Q=(Z₁,Y₂)`, `R=(Z₂,Y₂)` [final], `S=(Z₂,Y₁)`.
+When no operation is specified, [[Product Automaton]] defaults to **intersection (∩)**. State map: `P=(Z₁,Y₁)`, `Q=(Z₁,Y₂)`, `R=(Z₂,Y₂)` [final], `S=(Z₂,Y₁)`.
 
 | `Z × Y` | `a` | `b` |
 | :--- | :---: | :---: |
