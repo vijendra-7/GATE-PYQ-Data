@@ -1,6 +1,6 @@
 ## 1. SQL Overview vs Relational Model
 
-Codd (1970) proposed the Relational Model for **simplicity & naturalness**. SQL (not case-sensitive) integrates **[[DDL]]** & **[[DML]]**.
+Codd (1970) proposed the [[Relational Model]] for **simplicity & naturalness**. SQL (not case-sensitive) integrates **[[DDL]]** & **[[DML]]**.
 
 | Property | Relational Model | SQL (Practical) |
 | :--- | :--- | :--- |
@@ -9,7 +9,7 @@ Codd (1970) proposed the Relational Model for **simplicity & naturalness**. SQL 
 | Formalism | Rel. Algebra / Calculus | SQL Queries |
 
 - **DDL (Schema):** `CREATE / DROP / ALTER TABLE` *(low GATE weight)*.
-- **DML (Tuples):** `INSERT / DELETE / UPDATE` + **Querying (VERY important for GATE!)**.
+- **DML ([[Tuple|Tuples]]):** `INSERT / DELETE / UPDATE` + **Querying (VERY important for GATE!)**.
 
 ```summary
 SQL is loosely based on the Relational Model — it permits tables without a PK and allows duplicate tuples.
@@ -23,7 +23,7 @@ SQL is loosely based on the Relational Model — it permits tables without a PK 
 | `int, smallint, real` | Integer subsets & floating-point |
 | `numeric(p, d)` | `p` total digits, `d` after decimal (e.g. `numeric(12,2)`) |
 
-- **`CREATE TABLE r (...)`** defines attributes + integrity constraints.
+- **`CREATE TABLE r (...)`** defines [[Attribute|attributes]] + integrity constraints.
 - **`DROP TABLE r;`** deletes both schema AND all tuples.
 - **`ALTER TABLE r ADD A D;`** immediately fills `A` with **`NULL`** for every existing row.
 
