@@ -1,9 +1,9 @@
 ## 1. Unreachable States & Uniqueness
 
-Every regular language has **infinitely many DFAs**, yet a **unique minimal DFA (mDFA)** with the fewest possible states.
+Every regular language has **infinitely many DFAs**, yet a **unique [[Minimal DFA]] (mDFA)** with the fewest possible states.
 
 - **Unreachable state:** cannot be visited from the start state `q₀` on any string. Deleting it never changes `L(M)`.
-- **DFA → Language:** every DFA accepts exactly **one** regular language.
+- **[[DFA]] → Language:** every DFA accepts exactly **one** regular language.
 - **Language → DFA:** every regular language has infinitely many DFAs, but exactly **one mDFA** (up to state renaming).
 
 ```aside
