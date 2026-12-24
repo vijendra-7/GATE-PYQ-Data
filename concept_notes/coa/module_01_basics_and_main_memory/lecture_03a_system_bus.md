@@ -17,7 +17,7 @@ Bus width = number of parallel wires = bits transferred simultaneously.
 
 ## 2. Address, Data & Control Buses
 
-Know both what each bus carries and its directionality — especially the subtle **Control Bus** rule.
+Know both what each bus carries and its directionality — especially the subtle **[[Control Bus]]** rule.
 
 | Bus | Carries | Direction |
 | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ Two special-purpose CPU registers interface directly with the Address and Data b
 - **24 address lines** → `2^24 = 16M` addressable locations.
 - **512 MB [[Byte-Addressable]] RAM** → `512 MB = 2^9 × 2^20 = 2^29` bytes → `MAR = 29 bits`.
 - **Wider data bus (larger [[MBR]])** fetches more bits per cycle → speeds up memory access.
-- **Independent widths:** Address bus width does **NOT** need to equal data bus width.
+- **Independent widths:** [[Address Bus]] width does **NOT** need to equal data bus width.
 
 ```summary
 MAR size tracks memory locations (log₂ N); MBR size tracks bits transferred per access.
