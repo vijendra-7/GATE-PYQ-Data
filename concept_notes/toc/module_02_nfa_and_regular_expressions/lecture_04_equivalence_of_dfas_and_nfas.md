@@ -1,6 +1,6 @@
 ## 1. Subset Construction (NFA → DFA)
 
-Each DFA state represents a **subset `S ⊆ Q`** of NFA states. Two automata are equivalent iff **`L(N) = L(D)`**.
+Each [[DFA]] state represents a **subset `S ⊆ Q`** of [[NFA]] states. Two automata are equivalent iff **`L(N) = L(D)`**.
 
 - **DFA → NFA:** do nothing (every DFA is already an NFA).
 - **Initial state:** `ε-closure(q₀)` (or just `{q₀}` without `ε`-moves).
@@ -14,7 +14,7 @@ Exam tip: if GATE asks for a minimal DFA, skip subset construction — identify 
 
 ## 2. Strings Ending with aba
 
-Out of `2⁴ = 16` subsets, only **4** are reachable — and they match the direct minimal DFA!
+Out of `2⁴ = 16` subsets, only **4** are reachable — and they match the direct [[Minimal DFA]]!
 
 ```figure
 id: nfa_to_dfa_aba
