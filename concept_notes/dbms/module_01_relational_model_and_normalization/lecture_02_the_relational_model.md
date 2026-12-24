@@ -112,8 +112,8 @@ id: keys_hierarchy
 caption: Figure 1 — Every Primary Key is a Candidate Key, and every Candidate Key is a Superkey.
 ```
 
-- **Superkey (SK):** A set of attributes `K` (singleton or composite) such that no two tuples share the same non-null values for `K`. Any superset of an SK is also an SK. Because a relation is a *set*, the **set of all attributes is always an SK** (so at least 1 SK always exists).
-- **Candidate Key (CK):** A **minimal superkey** — removing any single attribute `Aᵢ` makes `(CK − Aᵢ)` *not* a superkey. Can be **simple** (`{aadhar_no}`) or **composite** (`{pincode, h_no}`).
+- **[[Superkey]] (SK):** A set of attributes `K` (singleton or composite) such that no two tuples share the same non-null values for `K`. Any superset of an SK is also an SK. Because a relation is a *set*, the **set of all attributes is always an SK** (so at least 1 SK always exists).
+- **[[Candidate Key]] (CK):** A **minimal superkey** — removing any single attribute `Aᵢ` makes `(CK − Aᵢ)` *not* a superkey. Can be **simple** (`{aadhar_no}`) or **composite** (`{pincode, h_no}`).
 
 ```aside
 label: Exam trap.
@@ -127,7 +127,7 @@ All attributes always form an SK. Remove redundant attributes until minimal to g
 
 ## 6. Primary Key, Alternate Keys & Traps
 
-From the set of Candidate Keys, the DB designer picks exactly one Primary Key — underlined in schema notation.
+From the set of Candidate Keys, the DB designer picks exactly one [[Primary Key]] — underlined in schema notation.
 
 ```schema
 name: School_Student
