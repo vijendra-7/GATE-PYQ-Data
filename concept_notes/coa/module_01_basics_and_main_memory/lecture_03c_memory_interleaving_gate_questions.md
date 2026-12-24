@@ -2,7 +2,7 @@
 
 Quick check of chip wiring before tackling GATE PYQs.
 
-- **Horizontal (`2K×4 → 2K×8`):** **2 chips**, `11` address lines unchanged, data split `D7..D4` & `D3..D0`, **no decoder**.
+- **Horizontal (`2K×4 → 2K×8`):** **2 chips**, `11` address lines unchanged, data split `D7..D4` & `D3..D0`, **no [[Decoder]]**.
 - **Vertical (`4×32 → 32×32`, word-addr):** **8 chips** (`m0..m7`), `5` address lines (`A4..A0`), `3` select bits → **3×8 decoder**, `2` offset bits per chip.
 
 | Module | High-Order (`A4 A3 A2`) | Low-Order (`A2 A1 A0`) |
