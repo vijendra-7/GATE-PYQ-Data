@@ -23,7 +23,7 @@ caption: Composite FK values must exist together in the SAME tuple of the refere
 
 - Target `D` in Parent `S` **must be a CK or PK** (`UNIQUE` or `PRIMARY KEY`).
 - FK `B` in Child `R`: need NOT be unique/key, **CAN be `NULL`**, names may differ.
-- A table can have **0 or more FKs** — including **self-referencing FKs** (`EMPLOYEE.Super_ssn → Ssn`).
+- A table can have **0 or more FKs** — including **[[Self-Referencing]] FKs** (`EMPLOYEE.Super_ssn → Ssn`).
 
 ```summary
 If S references R AND R references S, which table is referencing vs referenced depends on which FK you examine.
@@ -35,7 +35,7 @@ If S references R AND R references S, which table is referencing vs referenced d
 - `FOREIGN KEY (sid) REFERENCES Students` — omitting columns defaults to the **PK of `Students`**.
 - Must list target columns when referencing a non-PK [[Candidate Key]] (`UNIQUE`).
 - **1 composite FK** `(B,C) → S(D,E)` checks the pair together; **2 separate FKs** check columns independently.
-- Referencing a non-key attribute is **illegal**.
+- Referencing a non-key [[Attribute]] is **illegal**.
 
 ```summary
 Always check positional domain order when columns are listed in REFERENCES S(D, E) vs S(E, D).
