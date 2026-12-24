@@ -1,313 +1,375 @@
 # GATE CS Concept Notes — Glossary
 
-Concise definitions, formulas, and exam traps referenced by `[[wikilinks]]` across all concept notes.
+Concise definitions, verified examples, and GATE exam traps referenced by `[[wikilinks]]` across all concept notes.
 
 ## Superkey
 subject: DBMS
-
-A set of one or more attributes whose combined values **uniquely identify** a tuple in a relation (minimality is *not* required). Every superset of a candidate key is a superkey; the set of all attributes is always a superkey.
+A set of one or more attributes whose combined values **uniquely identify** a tuple in a relation (minimality is *not* required).
+example: In `Student(RollNo, Email, Name)`, `{RollNo}`, `{Email}`, `{RollNo, Name}`, and `{RollNo, Email, Name}` are all superkeys.
+trap: Every relation of `n` attributes with 1-attribute CK `A` has `2^(n−1)` superkeys (always at least 1: the set of all attributes).
 
 ## Candidate Key
 subject: DBMS
-
-A **minimal superkey** — no proper subset uniquely identifies a tuple. A relation may have multiple candidate keys; in SQL, declare one with `UNIQUE` (**not** `CANDIDATE KEY`, which is not a SQL keyword).
+A **minimal superkey** — no proper subset uniquely identifies a tuple. Declare in SQL with `UNIQUE`.
+example: In `Student(RollNo, Email, Name)`, `{RollNo}` and `{Email}` are CKs; `{RollNo, Name}` is a superkey, **not** a CK.
+trap: `CANDIDATE KEY` is **not** a SQL keyword, and `UNIQUE` permits `NULL` values (unlike `PRIMARY KEY`).
 
 ## Primary Key
 subject: DBMS
-
-One candidate key chosen as the main tuple identifier for a relation. Must satisfy **`UNIQUE + NOT NULL`** (at most one `PRIMARY KEY` per table in SQL).
+One candidate key chosen as the main tuple identifier for a relation. Must satisfy **`UNIQUE + NOT NULL`** (at most one per SQL table).
+example: Between `{RollNo}` (NOT NULL) and `{Email}` (nullable), choose `PRIMARY KEY (RollNo)`.
+trap: A table can have **multiple** `UNIQUE` (candidate) keys, **at most one** `PRIMARY KEY` (and SQL allows tables with *zero* PKs).
 
 ## Alternate Key
 subject: DBMS
-
-Any candidate key of a relation that is **not** selected as the primary key (`Alternate Keys = Candidate Keys − {PK}`).
+Any candidate key of a relation that is **not** chosen as the primary key (`Alternate Keys = CKs − {PK}`).
+example: If CKs are `{RollNo}` and `{Email}` and `RollNo` is PK, then `{Email}` is the alternate key.
+trap: Every alternate key is still a minimal superkey (and therefore a valid FK target).
 
 ## Foreign Key
 subject: DBMS
-
-An attribute (or composite set) in a **child / referencing** relation whose values must match a candidate key or primary key in a **parent / referenced** relation (or be `NULL`). Need not be unique; self-referencing is allowed.
+An attribute (or composite set) in a **child / referencing** relation matching a CK or PK in a **parent / referenced** relation (or `NULL`).
+example: `Enrolled.sid` referencing `Students.sid` allows multiple enrollment rows for `sid = 53666` (duplicates ok).
+trap: A foreign key need **not** be unique or a key in its own table, and may reference the **same table** (self-reference).
 
 ## Entity Integrity
 subject: DBMS
-
-No attribute participating in a **Primary Key** may hold `NULL` — forbidding even a *partial* `NULL` in a composite PK (e.g., `(NULL, 2)` violates EIC for `PK(A, B)`).
+No attribute participating in a **Primary Key** may hold `NULL` — forbidding even a *partial* `NULL` in a composite PK.
+example: For `PRIMARY KEY (A, B)`, both `(NULL, 2)` and `(NULL, NULL)` violate entity integrity.
+trap: Entity integrity applies strictly to **Primary Key** attributes, **not** to nullable `UNIQUE` candidate keys.
 
 ## Referential Integrity
 subject: DBMS
-
-Every non-null **foreign key** value in a child table must match an existing key tuple in the parent table. For composite FKs, all attribute values must match inside the **same tuple** of the parent.
+Every non-null **foreign key** value in a child table must match an existing key tuple in the parent table.
+example: For `R(B, C) REFERENCES S(D, E)`, if `S` has `(1,3)` and `(2,2)`, inserting `(1,2)` into `R` **violates** referential integrity.
+trap: Composite FK values must appear together inside the **same tuple** of the parent table — not split across two rows!
 
 ## Domain Constraint
 subject: DBMS
-
-Every attribute value in a tuple must be an **atomic value** drawn from its associated domain `dom(A)` (data type). Most elementary integrity constraint checked at runtime.
+Every attribute value in a tuple must be an **atomic value** drawn from its associated domain `dom(A)`.
+example: For `Age INT`, values `28.33` (float) or `29, 52` (multi-valued) are rejected by the DBMS.
+trap: Domain checks type/atomicity only — `-50` or `500` pass `INT` unless constrained further (e.g., `CHECK`).
 
 ## DDL
 subject: DBMS
-
-**Data-Definition Language** — deals with the **schema** (`CREATE TABLE`, `DROP TABLE`, `ALTER TABLE`). Note: `ALTER TABLE ADD` fills existing rows with `NULL`, so `NOT NULL` is disallowed there.
+**Data-Definition Language** — defines, modifies, or removes the **schema** (`CREATE TABLE`, `DROP TABLE`, `ALTER TABLE`).
+example: `DROP TABLE R;` removes **both** `R`'s schema and all its rows; subsequent `INSERT` throws an error.
+trap: `ALTER TABLE R ADD A INT;` fills existing rows with `NULL`, so **`NOT NULL` is forbidden** on `ADD`.
 
 ## DML
 subject: DBMS
-
-**Data-Manipulation Language** — deals with **tuples / data** (`INSERT`, `DELETE`, `UPDATE`) plus **Querying / Retrieval** (which is high-weightage in GATE). `DELETE FROM R;` keeps `R`'s schema intact.
-
-## Alphabet
-subject: TOC
-
-A finite, non-empty set of symbols denoted `Σ` (e.g., `{0, 1}` or `{a, b}`). `Σ*` denotes the set of all finite strings over `Σ`, including the empty string `ε`.
-
-## DFA
-subject: TOC
-
-**Deterministic Finite Automaton** — 5-tuple `(Q, Σ, δ, q₀, F)` with `δ: Q × Σ → Q`. Exactly **one** next state per `(state, symbol)` pair; no `ε`-moves or missing transitions.
-
-## NFA
-subject: TOC
-
-**Nondeterministic Finite Automaton** — `δ: Q × (Σ ∪ {ε}) → 2^Q`. Adds multi-branching, `ε/λ`-moves, and missing/dead transitions (`∅`). Same expressive power as DFAs (**Regular languages**).
-
-## ε-closure
-subject: TOC
-
-The set of all states reachable from state `q` (or subset `S`) by following **zero or more `ε`-transitions** without reading any input symbol. Always includes `q` itself.
-
-## Minimal DFA
-subject: TOC
-
-The **unique** DFA (up to state renaming) with the fewest possible states accepting a regular language `L`. For an `n`-state NFA, its equivalent minimal DFA has **`k ≤ 2^n`** states.
-
-## Distinguishability
-subject: TOC
-
-Two states `p, q` are **distinguishable** (`p ≢ q`) if there exists a string `w ∈ Σ*` where one ends in `F` and the other in `Q − F`. Otherwise they are equivalent (`p ≡ q`) and merge during minimization.
-
-## Product Automaton
-subject: TOC
-
-Runs two DFAs `M₁` and `M₂` in parallel over states `(q, p) ∈ Q₁ × Q₂`. Used for closure operations (`∩`, `∪`, `−`, `Δ`). If unspecified in GATE, **intersection (`∩`)** is the default.
-
-## Regular Expression
-subject: TOC
-
-A declarative pattern describing a regular language built from `∅, ε, a ∈ Σ` using union (`+`/`|`), concatenation, and Kleene star (`*`). Precedence: `() > * / + > concat > union`.
-
-## Kleene Star
-subject: TOC
-
-Unary closure operator `R* = ⋃_{k≥0} R^k` generating **zero or more** concatenations of strings from `R`. Always contains `ε` (`∅* = ε`, `ε* = ε`, `(R*)* = R*`).
-
-## State Elimination
-subject: TOC
-
-Converts a finite automaton into an equivalent regex by repeatedly bypassing intermediate state `t` using `s —E→ t(loop F) —G→ u` ⇒ `s —EF*G→ u`, merging parallel edges with `+`.
-
-## Von Neumann Architecture
-subject: COA
-
-Stored-program computer design where **instructions and data share main memory**. CPU coordinates ALU, Control Unit, and Registers over a shared system bus.
-
-## Byte-Addressable
-subject: COA
-
-Each unique memory address points to **1 byte (8 bits)**. Standard modern memory organization; `512 MB` byte-addressable RAM needs `log₂(2²⁹) = 29` address bits.
-
-## Word-Addressable
-subject: COA
-
-Each unique memory address points to **1 word** (CPU-defined fixed group of bits, e.g., 16/32 bits). Always multiply `#locations × word_size` for total bits.
-
-## Big-Endian
-subject: COA
-
-Byte ordering where the **Most Significant Byte (MSB)** is stored at the **lowest memory address** (e.g., `0x12345678` → `12 34 56 78`). Used in network byte order and PowerPC/Sun.
-
-## Little-Endian
-subject: COA
-
-Byte ordering where the **Least Significant Byte (LSB)** is stored at the **lowest memory address** (e.g., `0x12345678` → `78 56 34 12`). Default on Intel x86, AMD64, and ARM.
-
-## MAR
-subject: COA
-
-**Memory Address Register** — holds the memory address placed on the unidirectional Address Bus. **`Size(MAR) = #address lines = log₂ N`** (`2^A = N` addressable units).
-
-## MBR
-subject: COA
-
-**Memory Buffer Register** (also called **MDR**) — holds data sent to or received from memory via the bidirectional Data Bus. **`Size(MBR) = #data lines = word size`**.
-
-## System Bus
-subject: COA
-
-Shared electrical wires connecting CPU, Memory, and I/O (**1 line = 1 bit**). Address Bus is unidirectional; Data Bus is bidirectional; Control Bus is partly bidirectional overall (each *individual* line unidirectional).
-
-## Memory Interleaving
-subject: COA
-
-Distributing addresses across multiple memory chips/banks. **High-order (MSB)** keeps consecutive addresses in one chip; **low-order (LSB)** spreads them round-robin for overlapped/parallel access.
-
-## Active-Low Control
-subject: COA
-
-Control pin triggered by logic **`0`** (drawn with a bubble or overbar, e.g., `CS̅`, `RE̅`, `WE̅`). Match active-low `CS̅` with a **NAND (active-low)** decoder; active-high `CS` with an **AND** decoder.
+**Data-Manipulation Language** — works on **tuples / data** (`INSERT`, `DELETE`, `UPDATE`) plus **Querying / Retrieval**.
+example: `DELETE FROM R;` empties all rows while keeping `R`'s schema intact, so `INSERT` still succeeds.
+trap: `DELETE` is DML (schema survives); `DROP` is DDL (schema is destroyed).
 
 ## Relational Model
 subject: DBMS
-
-Data model proposed by **E. F. Codd (1970)** representing data as mathematical **relations** (tables). Requires a primary key and forbids duplicate tuples (set semantics).
+Data model proposed by **E. F. Codd (1970)** representing data as mathematical **relations** (tables).
+example: Relation `R(A, B)` stores distinct tuples like `{(1,2), (2,4)}` — set semantics.
+trap: SQL differs from the pure Relational Model: SQL permits **no PK** and allows **duplicate tuples** (bag semantics).
 
 ## Relation
 subject: DBMS
-
-A table consisting of a **relation schema** (columns/attributes) and a **relation instance** (finite set of tuples). Formally a subset of `D₁ × D₂ × … × Dₙ`.
+A table consisting of a fixed **schema** (columns) and a time-varying **instance** (set of tuples), subset of `D₁ × … × Dₙ`.
+example: With `|D₁| = 2, |D₂| = 4`, max tuples = `8`, and total possible instances = `2⁸ = 256`.
+trap: Instance count is `2^(|D₁|·|D₂|)`, **not** `|D₁|·|D₂|`!
 
 ## Tuple
 subject: DBMS
-
-A single **row** of a relation representing one record/entity instance. In the strict Relational Model, all tuples in a relation must be distinct.
+A single **row** of a relation representing one record or entity instance.
+example: `(101, 'Alice', 'CS')` is one tuple of `Student(RollNo, Name, Dept)`.
+trap: In the strict Relational Model, **row order is irrelevant** and duplicate tuples are forbidden.
 
 ## Attribute
 subject: DBMS
-
-A named **column** of a relation representing a property of the entity (e.g., `RollNo`, `Name`). Each attribute draws atomic values from its domain.
+A named **column** of a relation representing a property of the entity (values must be atomic from its domain).
+example: `RollNo`, `Name`, and `CGPA` are 3 attributes of `Student`.
+trap: Column order doesn't matter in the Relational Model, **but does matter** in positional SQL `INSERT INTO R VALUES (...)`.
 
 ## Degree
 subject: DBMS
-
-The **number of attributes (columns)** in a relation schema. Also called *arity* (remains fixed unless schema is altered via `ALTER TABLE`).
+The **number of attributes (columns)** in a relation schema (also called *arity*).
+example: `Student(RollNo, Name, Dept, Age)` has **degree = 4**.
+trap: Degree changes only on DDL `ALTER TABLE`; `INSERT`/`DELETE` change *cardinality*, never degree.
 
 ## Cardinality
 subject: DBMS
-
-The **number of tuples (rows)** currently present in a relation instance. Changes dynamically with `INSERT` and `DELETE`.
+The **number of tuples (rows)** currently in a relation instance.
+example: After inserting 15 student rows into an empty table, its **cardinality = 15**.
+trap: Don't swap **degree** (columns) and **cardinality** (rows) in GATE theory MCQs!
 
 ## Domain
 subject: DBMS
-
-The set of **atomic, valid values** permitted for an attribute (e.g., `int`, `char(10)`). If finite domains have sizes `|D₁|, |D₂|`, max tuples = `|D₁|·|D₂|`.
+The set of **atomic, valid values** permitted for an attribute (e.g., `int`, `char(10)`, `numeric(12,2)`).
+example: `numeric(12, 2)` allows **12 total digits**, with **2 digits after the decimal point** (10 before).
+trap: `numeric(12, 2)` is **not** 12 digits before the decimal + 2 after!
 
 ## NULL
 subject: DBMS
-
-A special marker denoting a **missing, unknown, or inapplicable** value (not `0` or `""`). Permitted in `UNIQUE` columns and FKs; **forbidden in `PRIMARY KEY`**.
+Special marker denoting a **missing, unknown, or inapplicable** value (distinct from `0` or empty string `""`).
+example: A top-level CEO row has `Super_ssn = NULL` in a self-referencing `EMPLOYEE` table — completely legal.
+trap: `NULL` is permitted in `UNIQUE` columns and FKs, **forbidden** in any attribute of a `PRIMARY KEY`.
 
 ## Self-Referencing
 subject: DBMS
-
-A foreign key in table `R` that references a candidate key / primary key in the **same table `R`** (e.g., `EMPLOYEE.Super_ssn → EMPLOYEE.Ssn`).
+A foreign key in table `R` that references a candidate key / primary key in the **same table `R`**.
+example: `EMPLOYEE.Super_ssn` references `EMPLOYEE.Ssn`; `T(A PK, C FK → A)` in GATE 2005 Q76.
+trap: On `ON DELETE CASCADE`, follow rows where **`FK = deleted PK`** — never `FK = deleted row's FK`!
 
 ## ON DELETE CASCADE
 subject: DBMS
+Referential-integrity policy declared on the **child table**: deleting a parent row recursively deletes all matching child rows.
+example: Deleting `(2, 4)` from `T(A PK, C FK→A)` cascades to `(5, 2), (7, 2)`, which then cascades to `(9, 5)`.
+trap: Policies (`CASCADE`, `SET NULL`, `SET DEFAULT`, `NO ACTION`) are declared in the **child** table, independently for `DELETE` and `UPDATE`.
 
-Referential-integrity policy declared on the **child table**: deleting a referenced parent row automatically deletes all referencing child rows recursively.
+## Alphabet
+subject: TOC
+A finite, non-empty set of symbols `Σ`. `Σ*` is the set of all finite strings over `Σ` including `ε`.
+example: For `Σ = {0, 1}`, `Σ* = {ε, 0, 1, 00, 01, 10, 11, …}`.
+trap: `Σ` is always **finite**, while `Σ*` is **countably infinite** (and `ε ∈ Σ*` always).
+
+## DFA
+subject: TOC
+**Deterministic Finite Automaton** — 5-tuple `(Q, Σ, δ, q₀, F)` with `δ: Q × Σ → Q`.
+example: "Ends with `01`" over `{0, 1}` uses 3 states: `ε`, trailing `0`, trailing `01(F)`.
+trap: Every `(state, symbol)` pair must have **exactly one** outgoing transition — no `ε`-moves, no missing edges.
+
+## NFA
+subject: TOC
+**Nondeterministic Finite Automaton** — `δ: Q × (Σ ∪ {ε}) → 2^Q`. Adds branching, `ε/λ`-moves, and missing edges (`∅`).
+example: "10th symbol from right is `a`" needs only **`11` states** in an NFA (vs `1024` in a minimal DFA!).
+trap: Swapping `F ↔ Q − F` on an NFA does **NOT** give `L̄` — convert to a complete DFA first!
+
+## ε-closure
+subject: TOC
+All states reachable from state `q` (or subset `S`) by following **zero or more `ε`-transitions** without reading input.
+example: If `1 —ε→ 2` and `2 —ε→ 3`, then `ε-closure(1) = {1, 2, 3}`.
+trap: Always include the starting state itself, AND take `ε-closure` **after every symbol move** during subset construction!
+
+## Minimal DFA
+subject: TOC
+The **unique** DFA (up to renaming) with the fewest states accepting regular language `L` (`k ≤ 2^n` for an `n`-state NFA).
+example: "Does not contain `111`" has a 4-state minimal DFA (`ε, 1, 11, 111`), same size as "contains `111`".
+trap: `#states(mDFA(L)) = #states(mDFA(L̄))` **always**! Also drop unreachable states *before* merging.
+
+## Distinguishability
+subject: TOC
+Two states `p, q` are **distinguishable** (`p ≢ q`) if some string `w ∈ Σ*` sends one to `F` and the other to `Q − F`.
+example: In GATE 2011 Q45, `p ≢ q` because `w = ba` sends `p → F` and `q → NF`.
+trap: Start checking `0`-distinguishability (`F` vs `Q − F`) first; repeat until no new pairs separate.
+
+## Product Automaton
+subject: TOC
+Runs two DFAs `M₁, M₂` in parallel over state pairs `(q, p) ∈ Q₁ × Q₂` (max `|Q₁|·|Q₂|` states).
+example: `#a` even (`2` states) AND `#b` odd (`2` states) → `2 × 2 = 4`-state grid DFA.
+trap: When GATE says "product automaton" without specifying `∩` or `∪`, **intersection (`∩`)** is the default!
+
+## Regular Expression
+subject: TOC
+Declarative pattern over `∅, ε, a ∈ Σ` using union (`+`/`|`), concatenation, and Kleene star (`*`).
+example: `ab*c|d` parses as `((a(b*))c)|d` → `{d} ∪ {ab^n c | n ≥ 0}`.
+trap: Variable exponents like `a^n`, `a^n b^n` are **NOT** valid REs. Union does **not** distribute over concat: `r+st ≠ (r+s)(r+t)`!
+
+## Kleene Star
+subject: TOC
+Unary closure operator `R* = ⋃_{k≥0} R^k` generating **zero or more** concatenations of strings from `R`.
+example: `(01)* = {ε, 01, 0101, …}`; `∅* = {ε}`; `(r*)* = r*`.
+trap: `∅* = {ε}` (length 1 set!), whereas **`∅⁺ = ∅`** (empty set!). Also `a*b* ≠ {a^n b^n}` (independent counts).
+
+## State Elimination
+subject: TOC
+Converts an FA into an equivalent regex by bypassing state `t`: `s —E→ t(loop F) —G→ u` ⇒ `s —EF*G→ u`.
+example: Bypassing `q₂` with loop `e` in `q₁ —a→ q₂ —b→ q₃` produces edge `q₁ —ae*b→ q₃`.
+trap: Multiple self-loops `r, s, t` combine as **`(r + s + t)*`** — **NEVER** `r* + s* + t*`!
 
 ## Transition Function
 subject: TOC
-
-Function `δ` governing automaton moves: `Q × Σ → Q` for DFAs; `Q × (Σ ∪ {ε}) → 2^Q` for NFAs / `ε`-NFAs.
+Function `δ` defining next state(s): `Q × Σ → Q` for DFAs; `Q × (Σ ∪ {ε}) → 2^Q` for NFAs.
+example: In a DFA with `|Q|=4, |Σ|=2`, `δ` has exactly `4 × 2 = 8` defined transitions.
+trap: In an NFA, `δ(q, a)` returns a **set** (possibly `∅`), never just a bare state.
 
 ## Accepting State
 subject: TOC
-
-A state in `F ⊆ Q` (drawn with a **double circle**). A string is accepted iff after reading all symbols, computation ends in some state `q ∈ F`.
+A state in `F ⊆ Q` (drawn with a **double circle**). Input `w` is accepted iff computation ends in some `q ∈ F`.
+example: In subset construction, subset `{1, 2, 3}` is accepting if NFA accept state `1 ∈ F`.
+trap: For a DFA, `ε ∈ L ⇔ q₀ ∈ F`. For an `ε`-NFA, `q₀ ∉ F` can **still** accept `ε` via `ε`-moves!
 
 ## Dead State
 subject: TOC
-
-A non-accepting **trap state** whose outgoing transitions on all symbols loop back to itself. Required to complete DFAs for languages like "starts with `a`".
+A non-accepting **trap state** whose outgoing transitions on every symbol loop back to itself.
+example: "Starts with `a`" over `{a, b}` sends leading `b` into a dead state (so mDFA = 3 states, mNFA = 2).
+trap: Don't forget to count the dead state in minimal-DFA NAT questions (e.g., `|w₁|=2, |w₂|≥3` → `7 + 1 = 8` states)!
 
 ## Unreachable State
 subject: TOC
-
-A state with **no directed path** from the start state `q₀`. Must always be removed first during DFA minimization.
+A state with **no directed path** from the start state `q₀`.
+example: In GATE 2007 Q75, state `q₃` has only outgoing edges — drop it immediately before merging `q₁ ≡ q₂`.
+trap: Unreachable states let **non-minimal** DFAs have unbounded size, so always check if a question says *"minimal"*.
 
 ## Equivalent States
 subject: TOC
-
-Two states `p ≡ q` that agree on acceptance (`F` vs `Q − F`) for **every** suffix string `w ∈ Σ*`. Merged into a single state in the minimal DFA.
+Two states `p ≡ q` that agree on acceptance (`F` vs `Q − F`) for **every** suffix string `w ∈ Σ*`.
+example: In GATE 2011 Q45, accepting trap states `s` and `t` (both loop on `a, b`) merge into one state.
+trap: Two states with the same acceptance status today aren't equivalent unless their transitions also agree on all future strings!
 
 ## Complement
 subject: TOC
-
-`L̄ = Σ* − L`. For a complete DFA, swapping `F ↔ Q − F` yields `L̄` with **`#states(mDFA(L)) = #states(mDFA(L̄))`**. **Fails for NFAs!**
+`L̄ = Σ* − L`. Complete DFA complements by swapping `F ↔ Q − F`; **preserves minimal state count**.
+example: `L = Σ*0011Σ*` has `5` minimal states → `L̄` ("no `0011`") also has **`5` minimal states**.
+trap: Flipping `F ↔ Q − F` works for **complete DFAs only** — it **fails for NFAs**!
 
 ## Extended Transition
 subject: TOC
-
-`δ*(q, w)` extends `δ` from single symbols to full strings `w ∈ Σ*`: `δ*(q, ε) = q` and `δ*(q, xa) = δ(δ*(q, x), a)`.
+`δ*(q, w)` extends `δ` to full strings: `δ*(q, ε) = q` and `δ*(q, xa) = δ(δ*(q, x), a)`.
+example: For "ends with `00`", `δ*(q₀, 100) = q₂ ∈ F` (accepted), while `δ*(q₀, 1001) = q₀` (rejected).
+trap: On an NFA, `δ*(q, w)` returns the **set of all reachable states** after reading `w`.
 
 ## Null Move
 subject: TOC
-
-An `ε` (or `λ`) transition that moves between states **without consuming any input symbol**. *(Conceptually distinct from the empty string `ε`.)*
+An `ε` (or `λ`) transition moving between states **without consuming any input symbol**.
+example: `color / colour` ε-NFA jumps `q₄ —ε→ q₅` to skip `'u'`.
+trap: A **null move** (`ε/λ`) is *not* the **null string** — same symbol, different concept!
 
 ## Regular Language
 subject: TOC
-
-Any language accepted by a **DFA**, **NFA**, `ε`-NFA, or described by a **Regular Expression** — all four have identical expressive power.
+Any language accepted by a DFA, NFA, `ε`-NFA, or described by a Regular Expression.
+example: `{w ∈ {0,1}* | w ends with 01}` is regular; `{0^n 1^n | n ≥ 0}` is **NOT** regular.
+trap: All four models (DFA, NFA, `ε`-NFA, RE) have **exact same** expressive power.
 
 ## Subset Construction
 subject: TOC
+Converts an `n`-state NFA into an equivalent DFA of **reachable subsets** `S ⊆ Q` (at most `2^n` states).
+example: 4-state NFA for "ending with `aba`" produces only **4 reachable subsets** out of `2⁴ = 16`.
+trap: If GATE asks for a *minimal* DFA, identify `L(N)` directly instead of blindly expanding all subsets!
 
-Algorithm converting an `n`-state NFA into an equivalent DFA whose states are **reachable subsets** `S ⊆ Q` (at most `2^n` states; accept iff `S ∩ F ≠ ∅`).
+## Von Neumann Architecture
+subject: COA
+Stored-program design where **instructions and data share main memory**, coordinated by CPU (ALU, Control Unit, Registers).
+example: CPU fetches an instruction from RAM, decodes it in CU, and executes it on data from the same RAM.
+trap: Single shared bus between CPU and memory creates the classic **Von Neumann bottleneck**.
 
 ## Stored-Program
 subject: COA
-
-Principle (Von Neumann) where program **instructions and data reside in the same main memory**, enabling general-purpose programmable execution.
+Principle where program **instructions and data reside in the same main memory**, allowing programs to be loaded and changed in RAM.
+example: Both machine opcode `ADD R1, R2` and integer operand `42` sit as binary words in main memory.
+trap: Hardware doesn't inherently tag a memory word as "instruction" vs "data" — how the CPU *fetches* it decides!
 
 ## Main Memory
 subject: COA
+Primary addressable RAM viewed as a 2D matrix: **rows = `#locations`**, **columns = `#bits/location`**.
+example: A `64 × 8` memory has `64` rows (needs `6` address bits) and `8` bits per row (`8` data lines).
+trap: Address bus width (`log₂ rows`) and data bus width (`columns`) are **independent** — they need not be equal!
 
-Primary addressable RAM organized as a 2D matrix: **rows = `#locations`**, **columns = `#bits/location`**.
+## Byte-Addressable
+subject: COA
+Each unique memory address points to **1 byte (8 bits)** — standard modern organization.
+example: `512 MB` byte-addressable RAM has `2⁹ × 2²⁰ = 2²⁹` locations → **`MAR = 29` bits**.
+trap: A 4-byte `int` at address `100` spans `100, 101, 102, 103`, and its address is always the **lowest** (`100`).
+
+## Word-Addressable
+subject: COA
+Each unique memory address points to **1 CPU word** (e.g., 16 or 32 bits).
+example: `1G × 32` word-addressable memory has `2³⁰` words → **`30` address bits** (NOT `32`).
+trap: Watch unit-mix traps like GATE 2009 Q7: **`32K × 1` RAM chips** hold **1 bit/loc**, not 1 byte! (`256 KB → 64` chips.)
+
+## Big-Endian
+subject: COA
+Byte ordering placing the **Most Significant Byte (MSB)** at the **lowest memory address**.
+example: 32-bit `0x12345678` at `100` stores: `100→12, 101→34, 102→56, 103→78`.
+trap: Flips bytes inside **multi-byte primitives only** — never `char` strings, array element order, or bits inside a byte!
+
+## Little-Endian
+subject: COA
+Byte ordering placing the **Least Significant Byte (LSB)** at the **lowest memory address** (x86, AMD64, ARM default).
+example: 32-bit `0x12345678` at `100` stores: `100→78, 101→56, 102→34, 103→12`.
+trap: For 2-byte unsigned `0xAB`: `LE − BE = 255(A − B)`. LE is faster for byte-serial **addition**; BE for **comparison**.
+
+## MAR
+subject: COA
+**Memory Address Register** — holds the address placed on the unidirectional Address Bus (`Size = #address lines = log₂ N`).
+example: `24` address lines → `MAR = 24` bits → `2²⁴ = 16M` addressable locations.
+trap: `MAR ← MBR` is **invalid RTN** — you must write `<MAR> ← MBR` (Memory Write) or `MBR ← <MAR>` (Memory Read).
+
+## MBR
+subject: COA
+**Memory Buffer Register** (also **MDR**) — holds data sent to or read from memory via the bidirectional Data Bus (`Size = word size`).
+example: A system with `512 MB` byte-addr RAM and `32`-bit data bus has `MAR = 29` bits and **`MBR = 32` bits**.
+trap: Wider data bus / larger MBR speeds up memory access by transferring more bits per cycle.
+
+## System Bus
+subject: COA
+Shared electrical wires connecting CPU, Memory, and I/O (**`1` line carries `1` bit** at any instant).
+example: Three logical groups: **Address Bus**, **Data Bus**, and **Control Bus**.
+trap: Address bus is always unidirectional; Data bus is bidirectional; Control bus is partly bidirectional *overall* (each *individual* line is unidirectional!).
 
 ## Address Bus
 subject: COA
-
-Bus carrying memory/device addresses from CPU to Memory/I/O. **Always unidirectional**; width `A` bits addresses `2^A` locations (`Size = MAR`).
+Carries addresses generated by CPU to Memory/I/O to select **both location and device**.
+example: `A = 20` address lines select among `2²⁰ = 1M` locations.
+trap: **Always unidirectional** (CPU → Memory/I/O) — memory never sends an address back to the CPU.
 
 ## Data Bus
 subject: COA
-
-**Bidirectional** bus transferring data or instructions between CPU and Memory/I/O. Width = `Size(MBR)` = CPU word size.
+**Bidirectional** bus transferring data or instructions between CPU and Memory/I/O.
+example: On `16×8 → 16×16` horizontal expansion, the data bus doubles from `8` to `16` lines (`D15..D0`).
+trap: Data bus width does **NOT** need to equal address bus width.
 
 ## Control Bus
 subject: COA
+Carries control/timing signals (`Read`, `Write`, `Interrupt`, `Clock`) across the system.
+example: `Read` flows CPU → Memory/I/O; `Interrupt` flows I/O → CPU.
+trap: **#1 trap:** the bus *as a group* is partly bidirectional, while **each individual control line is unidirectional**!
 
-Carries control/timing signals (`Read`, `Write`, `Interrupt`, `Clock`). **Partly bidirectional overall**, while **each individual line is unidirectional**.
+## Memory Interleaving
+subject: COA
+Distributing addresses across multiple memory chips/banks to organize capacity and access speed.
+example: `64×8` from four `16×8` chips: high-order gives `0–15` in C0; low-order gives `0, 4, 8, …` in C0.
+trap: High-order favors easy expansion; **low-order** enables overlapped/parallel sequential access.
+
+## Active-Low Control
+subject: COA
+Control pin triggered by logic **`0`** (bubble or overbar, e.g., `CS̅`, `RE̅`, `WE̅`).
+example: Active-low truth table: `(CS̅=1, X, X)` = idle/high-Z; `(0, 0, 1)` = Read; `(0, 1, 0)` = Write.
+trap: Active-low `CS̅` requires a **NAND (active-low)** decoder; active-high `CS` requires a normal **AND** decoder!
 
 ## Chip Select
 subject: COA
-
-Enable pin (`CS` or active-low `CS̅`) selecting a memory chip onto the shared bus. **At most one chip active** at any instant (`N` chips → `N + 1` valid states).
+Enable pin (`CS` or `CS̅`) connecting a specific memory chip to the shared data bus.
+example: For **4 chips** on a shared bus, there are **`5` valid `CS̅` states** (4 one-hot-low + `1111` all idle).
+trap: At most **one** chip may be active at any instant — enabling two causes bus contention!
 
 ## Decoder
 subject: COA
-
-Combinational circuit (`k × 2^k`) turning `k` address/select lines into one-hot chip/row enables. Active-low `CS̅` → **NAND**; active-high `CS` → **AND**.
+Combinational circuit (`k × 2^k`) turning `k` select lines into one-hot chip/row enables.
+example: `16×8 → 64×8` needs `4` chips and a **`2×4` decoder**; `32M×16 → 1G×32` needs `32` banks and a `5×32` decoder.
+trap: Always check whether the chip's `CS` pin is active-low (**NAND**) or active-high (**AND**)!
 
 ## Vertical Expansion
 subject: COA
-
-Increasing **number of memory locations (rows)** while keeping word width fixed (e.g., `16×8 → 64×8`). **Requires a decoder** to drive `CS` lines.
+Increasing **rows (`#locations`)** while keeping word width fixed.
+example: `16×8 → 64×8` uses `4` chips vertically, `6` address lines, and a `2×4` decoder.
+trap: Vertical expansion **always requires a decoder** (unlike horizontal expansion).
 
 ## Horizontal Expansion
 subject: COA
-
-Increasing **word width (columns)** while keeping `#locations` fixed (e.g., `16×8 → 16×16`). Uses **same address lines (no decoder)** and splits the data bus.
+Increasing **columns (word width)** while keeping `#locations` fixed.
+example: `16×8 → 16×16` places `2` chips side by side with `D15..D8` on chip 1 and `D7..D0` on chip 0.
+trap: Uses the **same address lines — NO decoder needed**!
 
 ## Register Transfer Notation
 subject: COA
-
-**RTN** shorthand for micro-operations: `<MAR>` = contents at address `MAR`. Read = `MBR ← <MAR>`, Write = `<MAR> ← MBR`.
+**RTN** shorthand for micro-operations: angle brackets `<MAR>` denote **contents at address `MAR`**.
+example: Memory Read = **`MBR ← <MAR>`** · Memory Write = **`<MAR> ← MBR`**.
+trap: `MAR ← MBR` (without brackets) is **invalid** — it mixes an address register with a data register!
 
 ## High-Order Interleaving
 subject: COA
-
-Using **MSB address bits** to select the memory chip/bank. Keeps consecutive addresses inside one chip; easy expansion, poor overlapped sequential access.
+Using **MSB address bits** to feed the chip-select decoder (`A5 A4` in `64×8`).
+example: `4K×8 → 32K×16` (`A14..A12` select row): Row 0 holds contiguous hex range **`0000–0FFF`**.
+trap: In GATE 2023 Q32, `IA4, IA3` feed the decoder — NOT high-order `(0, 1024, 2048, 3072)`!
 
 ## Low-Order Interleaving
 subject: COA
-
-Using **LSB address bits** to select the memory chip/bank. Spreads consecutive addresses round-robin across chips for **overlapped/parallel access**.
+Using **LSB address bits** to feed the chip-select decoder (`A1 A0` in `64×8`).
+example: `4K×8 → 32K×16` (`A2..A0` select row): Row 0 holds **`0000, 0008, …, 7FF8`**.
+trap: Consecutive words sit in **consecutive modules** (GATE 1991 Q01(ii)) for overlapped/parallel access!
