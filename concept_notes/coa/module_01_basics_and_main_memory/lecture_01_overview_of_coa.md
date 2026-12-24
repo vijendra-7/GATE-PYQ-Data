@@ -39,7 +39,7 @@ Instructions and data share the same main memory — making computers general-pu
 From C source code on disk to live instructions running inside the CPU.
 
 - **01. Source Code** (`hello.c`) → translated by **Compiler** into executable (`hello.exe`) on Secondary Storage.
-- **02. OS / Loader** copies the executable into **Main Memory** as a **Process**.
+- **02. OS / Loader** copies the executable into **[[Main Memory]]** as a **Process**.
 - **03. Process Layout:** `Text` (instructions), `Data` (static/globals), `Stack`, `Heap`.
 - **04. CPU Execution:** starts at the entry point of the process's `Text` segment and executes sequentially via the clock.
 
@@ -58,7 +58,7 @@ Peripherals never talk to the CPU directly — every I/O device connects through
 
 - **1. Speed synchronization:** bridges fast CPU clock with slow I/O devices.
 - **2. Address decoding:** monitors I/O bus address lines and activates the target device.
-- **3. Data buffering:** temporarily holds data moving over the data bus.
+- **3. Data buffering:** temporarily holds data moving over the [[Data Bus]].
 
 ```quiz
 q: Which of the following is NOT a function of the I/O Interface?
