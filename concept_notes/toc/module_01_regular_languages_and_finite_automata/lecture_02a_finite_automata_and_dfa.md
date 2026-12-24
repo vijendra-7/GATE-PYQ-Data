@@ -25,7 +25,7 @@ Power grows strictly from FA → PDA → LBA → TM.
 Every Finite Automaton is a 5-tuple `M = (Q, Σ, δ, q₀, F)` with an extremely limited (finite) memory.
 
 - **Q** — finite set of states
-- **Σ** — finite input alphabet
+- **Σ** — finite input [[Alphabet]]
 - **δ** — transition function (state, symbol → next state)
 - **q₀ ∈ Q** — unique initial (start) state (incoming arrow)
 - **F ⊆ Q** — set of accepting (final) states (double circle)
@@ -59,7 +59,7 @@ An FA accepts a string iff the entire input finishes on a double-circle state.
 
 Every rule for FAs applies to both DFAs and NFAs. The **only** difference is the transition function `δ`.
 
-`δ : Q × Σ → Q` *(total function)* — in a DFA, **every state** on **every alphabet symbol** must have **exactly one** outgoing transition.
+`δ : Q × Σ → Q` *(total function)* — in a [[DFA]], **every state** on **every alphabet symbol** must have **exactly one** outgoing transition.
 
 | Case | Valid DFA? |
 | :--- | :--- |
