@@ -68,7 +68,7 @@ Always finish two's complement (invert + 1) before ordering the bytes!
 
 ## 4. GATE CSE 2021 Set 2 · Q44
 
-A classic 2-mark MSQ: *"If the numerical value of a 2-byte unsigned int on a Little-Endian computer is 255 more than on Big-Endian (`LE = BE + 255`), which choice(s) represent the value on Little-Endian?"*
+A classic 2-mark MSQ: *"If the numerical value of a 2-byte unsigned int on a [[Little-Endian]] computer is 255 more than on [[Big-Endian]] (`LE = BE + 255`), which choice(s) represent the value on Little-Endian?"*
 
 ```aside
 label: 5-second shortcut.
