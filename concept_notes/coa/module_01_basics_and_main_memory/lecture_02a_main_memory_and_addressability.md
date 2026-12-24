@@ -38,7 +38,7 @@ Changing from word-addressable to byte-addressable multiplies the # of addressab
 
 ## 3. System Bus, MAR/MBR & Decoder
 
-Every line on the system bus carries **1 bit** at a time — bus width determines how much moves in one cycle.
+Every line on the [[System Bus]] carries **1 bit** at a time — bus width determines how much moves in one cycle.
 
 ```figure
 id: memory_decoder_bus
