@@ -28,7 +28,7 @@ To complement any complete DFA (Q, Σ, δ, q₀, F), swap final and non-final st
 
 ## 2. Interchanging Final & Non-Final States
 
-**GATE IT 2008 · Q32:** If final and non-final states below are swapped, which language over `{a, b}` is accepted by the **new DFA**?
+**GATE IT 2008 · Q32:** If final and non-final states below are swapped, which language over `{a, b}` is accepted by the **new [[DFA]]**?
 
 ```figure
 id: dfa_it_2008_q32
