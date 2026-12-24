@@ -1,9 +1,9 @@
 ## 1. Key Constraints & Formal Definition
 
-Keys are a property of the **relation schema** (not a single table snapshot) and constrain every valid instance.
+Keys are a property of the **[[Relation]] schema** (not a single table snapshot) and constrain every valid instance.
 
 - **[[Superkey]] rule:** `K ⊆ R` is a superkey iff `∀ t₁, t₂ ∈ R : t₁[K] = t₂[K] ⇒ t₁[R] = t₂[R]`.
-- **Schema notation:** underline [[Primary Key]] attributes first — e.g., `Account(acct_id, branch_name, balance)`, `Customer(cust_id, cust_name, address)`.
+- **Schema notation:** underline [[Primary Key]] [[Attribute|attributes]] first — e.g., `Account(acct_id, branch_name, balance)`, `Customer(cust_id, cust_name, address)`.
 - **Primary Key (PK):** one chosen [[Candidate Key]] — must be **non-null** and **unique**. Other CKs are not shown in underline notation.
 - **Superset property:** adding attributes to any superkey always produces another superkey.
 
