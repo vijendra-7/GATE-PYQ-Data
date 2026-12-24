@@ -1,6 +1,6 @@
 ## 1. SQL Overview vs Relational Model
 
-Codd (1970) proposed the Relational Model for **simplicity & naturalness**. SQL (not case-sensitive) integrates **DDL** & **DML**.
+Codd (1970) proposed the Relational Model for **simplicity & naturalness**. SQL (not case-sensitive) integrates **[[DDL]]** & **[[DML]]**.
 
 | Property | Relational Model | SQL (Practical) |
 | :--- | :--- | :--- |
