@@ -1,6 +1,6 @@
 ## 1. Memory Matrix & System Bus
 
-View main memory as a 2D grid — **rows** are addressable locations and **columns** are bits per location. A **system bus** links CPU, Memory, and I/O.
+View main memory as a 2D grid — **rows** are addressable locations and **columns** are bits per location. A **[[System Bus]]** links CPU, Memory, and I/O.
 
 ```figure
 id: system_bus_architecture
@@ -46,8 +46,8 @@ Two special-purpose CPU registers interface directly with the Address and Data b
 
 - **Addressable units:** `2^A = N` (with `A` address lines).
 - **24 address lines** → `2^24 = 16M` addressable locations.
-- **512 MB byte-addressable RAM** → `512 MB = 2^9 × 2^20 = 2^29` bytes → `MAR = 29 bits`.
-- **Wider data bus (larger MBR)** fetches more bits per cycle → speeds up memory access.
+- **512 MB [[Byte-Addressable]] RAM** → `512 MB = 2^9 × 2^20 = 2^29` bytes → `MAR = 29 bits`.
+- **Wider data bus (larger [[MBR]])** fetches more bits per cycle → speeds up memory access.
 - **Independent widths:** Address bus width does **NOT** need to equal data bus width.
 
 ```summary
