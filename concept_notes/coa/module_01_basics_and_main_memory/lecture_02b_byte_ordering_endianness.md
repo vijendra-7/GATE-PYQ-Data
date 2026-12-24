@@ -8,7 +8,7 @@ caption: Figure 1 — Only byte order changes; bit order inside each byte never 
 ```
 
 - **Address of multi-byte object** = the **lowest** address it occupies (a 4-byte `int` at `100` spans `100, 101, 102, 103`).
-- **Property of the CPU/system** — NOT of main memory!
+- **Property of the CPU/system** — NOT of [[Main Memory]]!
 - **Bit order within a byte** always stays identical.
 
 ```summary
