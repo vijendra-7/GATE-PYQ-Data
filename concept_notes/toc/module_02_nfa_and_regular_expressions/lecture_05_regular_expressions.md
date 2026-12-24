@@ -1,9 +1,9 @@
 ## 1. Formal Definition & Invalid REs
 
-**Theorem 1:** `L` is regular `⇔ ∃` RE `R` `⇔ ∃` DFA `⇔ ∃` NFA. Mapping is **many-to-one** (infinitely many REs per language).
+**Theorem 1:** `L` is regular `⇔ ∃` RE `R` `⇔ ∃` [[DFA]] `⇔ ∃` [[NFA]]. Mapping is **many-to-one** (infinitely many REs per language).
 
 - **Atomic REs:** `∅ → {}`, `ε → {ε}`, `a ∈ Σ → {a}`. *(Note: `{ε} ≠ ∅`!)*
-- **Compound REs:** Union (`r + s` or `r | s`), Concat (`rs`), Kleene star (`r*`), derived plus (`r⁺`), and fixed power (`a⁵`).
+- **Compound REs:** Union (`r + s` or `r | s`), Concat (`rs`), [[Kleene Star]] (`r*`), derived plus (`r⁺`), and fixed power (`a⁵`).
 
 ```aside
 label: NOT valid REs!
