@@ -10,7 +10,7 @@ Every state-transition graph has an exact tabular twin — rows are states, colu
 
 - **`→`** marks the **start state** (`q₀ = A`).
 - **`*`** (or `F`) marks each **final / accepting state** (`F = {A, B}`).
-- Each cell gives `δ(state, symbol)` — exactly one state in a DFA.
+- Each cell gives `δ(state, symbol)` — exactly one state in a [[DFA]].
 
 ```aside
 label: Quick read.
@@ -45,7 +45,7 @@ Peeling the first symbol off aw lets δ* step one symbol at a time until ε rema
 
 ## 3. Product Construction (`M₁ × M₂`)
 
-Given DFAs `M₁` and `M₂` over the **same alphabet `Σ`**, build one DFA that tracks both machines in parallel.
+Given DFAs `M₁` and `M₂` over the **same [[Alphabet]] `Σ`**, build one DFA that tracks both machines in parallel.
 
 ```figure
 id: product_automata_flow
