@@ -1,6 +1,6 @@
 ## 1. Main Memory Representation
 
-Main memory is an array of equal-sized storage cells, each uniquely identified by a binary address from `0` to `2ᵏ − 1`.
+[[Main Memory]] is an array of equal-sized storage cells, each uniquely identified by a binary address from `0` to `2ᵏ − 1`.
 
 `Memory Chip = (# of locations) × (cell capacity in bits)`
 
