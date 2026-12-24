@@ -138,7 +138,7 @@ Every data model covers four things: data, relationships, semantics, and constra
 
 ## 6. Relational Data Model & RDBMS
 
-Conceptual entities map directly into tables. Underlined attributes denote Primary Keys.
+Conceptual entities map directly into tables. Underlined [[Attribute|attributes]] denote [[Primary Key|Primary Keys]].
 
 ```schema
 name: Student
