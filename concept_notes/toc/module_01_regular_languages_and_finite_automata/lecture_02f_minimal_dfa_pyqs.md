@@ -7,7 +7,7 @@ id: mdfa_cse_2007_q75
 caption: GATE CSE 2007 Q75 — State q₃ is unreachable; q₁ and q₂ are equivalent finals.
 ```
 
-State `q₃` is **unreachable** (drop it). Remaining finals `q₁ ≡ q₂` merge into one accepting state → accepts strings containing `'a'` → **B. `2` states**.
+State `q₃` is **unreachable** (drop it). Remaining finals `q₁ ≡ q₂` merge into one [[Accepting State]] → accepts strings containing `'a'` → **B. `2` states**.
 
 ### GATE CSE 2011 · Q42
 
@@ -47,7 +47,7 @@ Answer: A (4 states, unique). L(D) = strings starting with a or ba. Other option
 
 Minimal [[DFA]] states for `L = {w₁ a w₂ | |w₁| = 2, |w₂| ≥ 3}` over `{a, b}`?
 
-- Translation: **3rd symbol must be `'a'`** and total length `≥ 6` (`a, b` fill positions 1–2; `'a'` required at position 3 — `'b'` goes to **dead state**; then 3 more symbols to reach the accepting self-loop).
+- Translation: **3rd symbol must be `'a'`** and total length `≥ 6` (`a, b` fill positions 1–2; `'a'` required at position 3 — `'b'` goes to **[[Dead State]]**; then 3 more symbols to reach the accepting self-loop).
 - Path: `q₀ → q₁ → q₂ → q₃ → q₄ → q₅ → q₆(F)` + `dead` = **`8` states**.
 
 ### Q2 · GATE CSE 2023 · Q53 (2 Marks)
