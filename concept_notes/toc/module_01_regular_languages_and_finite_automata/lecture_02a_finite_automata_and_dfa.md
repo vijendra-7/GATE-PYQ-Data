@@ -26,7 +26,7 @@ Every Finite Automaton is a 5-tuple `M = (Q, Σ, δ, q₀, F)` with an extremely
 
 - **Q** — finite set of states
 - **Σ** — finite input [[Alphabet]]
-- **δ** — transition function (state, symbol → next state)
+- **δ** — [[Transition Function]] (state, symbol → next state)
 - **q₀ ∈ Q** — unique initial (start) state (incoming arrow)
 - **F ⊆ Q** — set of accepting (final) states (double circle)
 
@@ -35,7 +35,7 @@ Every Finite Automaton is a 5-tuple `M = (Q, Σ, δ, q₀, F)` with an extremely
 - Input tape cells store **only symbols of Σ** — never write `ε` inside a cell!
 - Read head scans left-to-right, consuming one cell per transition.
 - **Language of M:** `L(M) = { w ∈ Σ* | M accepts w }`. Every FA recognizes **exactly one** language (possibly `∅`).
-- **Regular Language:** A language L is regular iff some FA recognizes it.
+- **[[Regular Language]]:** A language L is regular iff some FA recognizes it.
 
 ```aside
 label: Watch out.
@@ -93,7 +93,7 @@ For w = ε, the tape is empty (nothing to read), so the DFA stays at q₀. There
 1. **Understand L first** — test small strings in L vs not in L before drawing.
 2. **Think state by state** — label each state with two facts: *what you already saw* | *what you're still waiting for*.
 3. **Ignorance → Self-loop** — if a symbol doesn't change your progress, loop on the same state.
-4. **Hopeless situation → Dead (trap) state** — if nothing ahead can ever save the string, transition to a non-final dead state looping on all `Σ`.
+4. **Hopeless situation → Dead (trap) state** — if nothing ahead can ever save the string, transition to a non-final [[Dead State]] looping on all `Σ`.
 5. **Complete every state** — check every symbol in `Σ` leaves every state exactly once.
 
 ```aside
