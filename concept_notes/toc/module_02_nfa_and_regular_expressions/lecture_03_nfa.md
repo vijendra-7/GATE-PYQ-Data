@@ -1,6 +1,6 @@
 ## 1. NFA 5-Tuple & Differences vs DFA
 
-An [[NFA]] is a 5-tuple `M = (Q, Σ, δ, q₀, F)` — identical to a [[DFA]] except for its transition function `δ`.
+An [[NFA]] is a 5-tuple `M = (Q, Σ, δ, q₀, F)` — identical to a [[DFA]] except for its [[Transition Function]] `δ`.
 
 | Feature | DFA | NFA / ε-NFA |
 | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ Input `w` is **accepted** iff after consuming ALL symbols of `w`, **at least one
 
 - **"Perfect guessing" view:** ignore all dying/rejecting branches — one winning path suffices.
 - **No move (`δ(q, a) = ∅`):** that branch dies immediately (design rule: *"just mind your own business"*).
-- **Null move (`ε` / `λ`):** jump to another state **without reading input** (e.g., `color/colour` via `q₄ —u,ε→ q₅`).
+- **[[Null Move]] (`ε` / `λ`):** jump to another state **without reading input** (e.g., `color/colour` via `q₄ —u,ε→ q₅`).
 
 ```aside
 label: Terminology trap.
