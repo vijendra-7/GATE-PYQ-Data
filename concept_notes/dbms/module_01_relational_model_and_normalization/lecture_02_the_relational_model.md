@@ -23,7 +23,7 @@ Degree = #columns (schema property). Cardinality = #rows (instance property).
 
 ## 2. Types, Domains & Atomic Values
 
-Every attribute draws values from a domain — and in the formal Relational Model, every cell value must be **atomic (indivisible)**.
+Every attribute draws values from a domain — and in the formal [[Relational Model]], every cell value must be **atomic (indivisible)**.
 
 - **Type:** Class of atomic values — e.g., integers, reals, `Int[15, 80]`, strings up to 50 chars.
 - **Domain (D):** Set of atomic values with application meaning — e.g., `EmployeeAge = Int[15, 80]`, `DollarPrice = Decimal(10, 2)`.
@@ -143,7 +143,7 @@ cols: s_rollno | name | passport_no
 
 - **Primary Key (PK):** Exactly **one** per relation; must be **unique AND `NOT NULL`**.
 - **Composite PK rule:** If `PK = (A, B, C)`, *no individual attribute* in the PK may be `NULL` (e.g., `(NULL, 2, 3)` is forbidden).
-- **Alternate Keys:** All Candidate Keys not selected as the Primary Key.
+- **[[Alternate Key|Alternate Keys]]:** All Candidate Keys not selected as the Primary Key.
 - Keep **Relational Model**, **ER Model**, and **SQL** rules separate — they differ on duplicates & NULLs!
 
 ```quiz
