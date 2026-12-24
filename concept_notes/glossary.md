@@ -151,3 +151,163 @@ Distributing addresses across multiple memory chips/banks. **High-order (MSB)** 
 subject: COA
 
 Control pin triggered by logic **`0`** (drawn with a bubble or overbar, e.g., `CS̅`, `RE̅`, `WE̅`). Match active-low `CS̅` with a **NAND (active-low)** decoder; active-high `CS` with an **AND** decoder.
+
+## Relational Model
+subject: DBMS
+
+Data model proposed by **E. F. Codd (1970)** representing data as mathematical **relations** (tables). Requires a primary key and forbids duplicate tuples (set semantics).
+
+## Relation
+subject: DBMS
+
+A table consisting of a **relation schema** (columns/attributes) and a **relation instance** (finite set of tuples). Formally a subset of `D₁ × D₂ × … × Dₙ`.
+
+## Tuple
+subject: DBMS
+
+A single **row** of a relation representing one record/entity instance. In the strict Relational Model, all tuples in a relation must be distinct.
+
+## Attribute
+subject: DBMS
+
+A named **column** of a relation representing a property of the entity (e.g., `RollNo`, `Name`). Each attribute draws atomic values from its domain.
+
+## Degree
+subject: DBMS
+
+The **number of attributes (columns)** in a relation schema. Also called *arity* (remains fixed unless schema is altered via `ALTER TABLE`).
+
+## Cardinality
+subject: DBMS
+
+The **number of tuples (rows)** currently present in a relation instance. Changes dynamically with `INSERT` and `DELETE`.
+
+## Domain
+subject: DBMS
+
+The set of **atomic, valid values** permitted for an attribute (e.g., `int`, `char(10)`). If finite domains have sizes `|D₁|, |D₂|`, max tuples = `|D₁|·|D₂|`.
+
+## NULL
+subject: DBMS
+
+A special marker denoting a **missing, unknown, or inapplicable** value (not `0` or `""`). Permitted in `UNIQUE` columns and FKs; **forbidden in `PRIMARY KEY`**.
+
+## Self-Referencing
+subject: DBMS
+
+A foreign key in table `R` that references a candidate key / primary key in the **same table `R`** (e.g., `EMPLOYEE.Super_ssn → EMPLOYEE.Ssn`).
+
+## ON DELETE CASCADE
+subject: DBMS
+
+Referential-integrity policy declared on the **child table**: deleting a referenced parent row automatically deletes all referencing child rows recursively.
+
+## Transition Function
+subject: TOC
+
+Function `δ` governing automaton moves: `Q × Σ → Q` for DFAs; `Q × (Σ ∪ {ε}) → 2^Q` for NFAs / `ε`-NFAs.
+
+## Accepting State
+subject: TOC
+
+A state in `F ⊆ Q` (drawn with a **double circle**). A string is accepted iff after reading all symbols, computation ends in some state `q ∈ F`.
+
+## Dead State
+subject: TOC
+
+A non-accepting **trap state** whose outgoing transitions on all symbols loop back to itself. Required to complete DFAs for languages like "starts with `a`".
+
+## Unreachable State
+subject: TOC
+
+A state with **no directed path** from the start state `q₀`. Must always be removed first during DFA minimization.
+
+## Equivalent States
+subject: TOC
+
+Two states `p ≡ q` that agree on acceptance (`F` vs `Q − F`) for **every** suffix string `w ∈ Σ*`. Merged into a single state in the minimal DFA.
+
+## Complement
+subject: TOC
+
+`L̄ = Σ* − L`. For a complete DFA, swapping `F ↔ Q − F` yields `L̄` with **`#states(mDFA(L)) = #states(mDFA(L̄))`**. **Fails for NFAs!**
+
+## Extended Transition
+subject: TOC
+
+`δ*(q, w)` extends `δ` from single symbols to full strings `w ∈ Σ*`: `δ*(q, ε) = q` and `δ*(q, xa) = δ(δ*(q, x), a)`.
+
+## Null Move
+subject: TOC
+
+An `ε` (or `λ`) transition that moves between states **without consuming any input symbol**. *(Conceptually distinct from the empty string `ε`.)*
+
+## Regular Language
+subject: TOC
+
+Any language accepted by a **DFA**, **NFA**, `ε`-NFA, or described by a **Regular Expression** — all four have identical expressive power.
+
+## Subset Construction
+subject: TOC
+
+Algorithm converting an `n`-state NFA into an equivalent DFA whose states are **reachable subsets** `S ⊆ Q` (at most `2^n` states; accept iff `S ∩ F ≠ ∅`).
+
+## Stored-Program
+subject: COA
+
+Principle (Von Neumann) where program **instructions and data reside in the same main memory**, enabling general-purpose programmable execution.
+
+## Main Memory
+subject: COA
+
+Primary addressable RAM organized as a 2D matrix: **rows = `#locations`**, **columns = `#bits/location`**.
+
+## Address Bus
+subject: COA
+
+Bus carrying memory/device addresses from CPU to Memory/I/O. **Always unidirectional**; width `A` bits addresses `2^A` locations (`Size = MAR`).
+
+## Data Bus
+subject: COA
+
+**Bidirectional** bus transferring data or instructions between CPU and Memory/I/O. Width = `Size(MBR)` = CPU word size.
+
+## Control Bus
+subject: COA
+
+Carries control/timing signals (`Read`, `Write`, `Interrupt`, `Clock`). **Partly bidirectional overall**, while **each individual line is unidirectional**.
+
+## Chip Select
+subject: COA
+
+Enable pin (`CS` or active-low `CS̅`) selecting a memory chip onto the shared bus. **At most one chip active** at any instant (`N` chips → `N + 1` valid states).
+
+## Decoder
+subject: COA
+
+Combinational circuit (`k × 2^k`) turning `k` address/select lines into one-hot chip/row enables. Active-low `CS̅` → **NAND**; active-high `CS` → **AND**.
+
+## Vertical Expansion
+subject: COA
+
+Increasing **number of memory locations (rows)** while keeping word width fixed (e.g., `16×8 → 64×8`). **Requires a decoder** to drive `CS` lines.
+
+## Horizontal Expansion
+subject: COA
+
+Increasing **word width (columns)** while keeping `#locations` fixed (e.g., `16×8 → 16×16`). Uses **same address lines (no decoder)** and splits the data bus.
+
+## Register Transfer Notation
+subject: COA
+
+**RTN** shorthand for micro-operations: `<MAR>` = contents at address `MAR`. Read = `MBR ← <MAR>`, Write = `<MAR> ← MBR`.
+
+## High-Order Interleaving
+subject: COA
+
+Using **MSB address bits** to select the memory chip/bank. Keeps consecutive addresses inside one chip; easy expansion, poor overlapped sequential access.
+
+## Low-Order Interleaving
+subject: COA
+
+Using **LSB address bits** to select the memory chip/bank. Spreads consecutive addresses round-robin across chips for **overlapped/parallel access**.
