@@ -9,7 +9,7 @@ Every state-transition graph has an exact tabular twin — rows are states, colu
 | `C` | `C` | `C` |
 
 - **`→`** marks the **start state** (`q₀ = A`).
-- **`*`** (or `F`) marks each **final / accepting state** (`F = {A, B}`).
+- **`*`** (or `F`) marks each **final / [[Accepting State]]** (`F = {A, B}`).
 - Each cell gives `δ(state, symbol)` — exactly one state in a [[DFA]].
 
 ```aside
@@ -122,7 +122,7 @@ Check if the combined language collapses to ∅, Σ*, Σ⁺, or one of the input
 
 ## 6. Changing Start & Final States
 
-Consider DFA `M` over `{0, 1}` with dead state `q₂` — see how changing `q₀` or `F` alters `L(M)`.
+Consider DFA `M` over `{0, 1}` with [[Dead State]] `q₂` — see how changing `q₀` or `F` alters `L(M)`.
 
 | State | `0` | `1` |
 | :--- | :--- | :--- |
