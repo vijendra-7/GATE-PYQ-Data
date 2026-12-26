@@ -421,3 +421,39 @@ subject: COA
 Using **LSB address bits** to feed the chip-select decoder (`A1 A0` in `64×8`).
 example: `4K×8 → 32K×16` (`A2..A0` select row): Row 0 holds **`0000, 0008, …, 7FF8`**.
 trap: Consecutive words sit in **consecutive modules** (GATE 1991 Q01(ii)) for overlapped/parallel access!
+
+## Local Buckling
+subject: Steel Structures
+Out-of-plane rippling/buckling of a thin compression plate element (flange or web) before overall member failure or yielding.
+example: Critical stress under uniform compression is `f_cr = Kπ²E / [12(1−μ²)(b/t)²]`.
+trap: Controlled by limiting the **width-to-thickness ratio (`w/t`)** in IS 800:2007 Table 2 — thicker plates raise `f_cr` quadratically!
+
+## Plastic Section
+subject: Steel Structures
+**Class 1** cross-section that forms a **plastic hinge** with **adequate rotation capacity** to redistribute moments (`M_d = Z_p f_y`, rectangular stress block).
+example: `ISLB 350` & `ISMB 450` (Fe410) satisfy `b/2t_f ≤ 9.4ε` and `h₁/t_w ≤ 84ε` → both Plastic.
+trap: Required for **indeterminate frames** using plastic collapse mechanisms.
+
+## Compact Section
+subject: Steel Structures
+**Class 2** cross-section that can develop full **plastic moment `M_p` (`Z_p f_y`)**, but lacks adequate rotation capacity for plastic mechanism redistribution.
+example: `ISHB 400` (`b/2t_f = 9.84 ∈ (9.4, 10.5]`, web Plastic) → governed by critical flange = **Compact**.
+trap: In GATE MCQs, both Plastic & Compact have `M_d = Z_p f_y` — only **Plastic** has enough hinge rotation capacity!
+
+## Semi-Compact Section
+subject: Steel Structures
+**Class 3** cross-section where the extreme fiber reaches yield stress `f_y` (triangular stress block), but local buckling prevents developing `M_p` (`M_d = Z_e f_y`).
+example: Rolled flange with `10.5ε < b/t_f ≤ 15.7ε` classifies as Semi-Compact.
+trap: Uses **elastic** section modulus `Z_e`, NOT plastic modulus `Z_p`!
+
+## Slender Section
+subject: Steel Structures
+**Class 4** cross-section whose elements buckle locally **even before reaching yield stress `f_y`** (`M_d = Z_ee f_y`).
+example: Cold-formed thin-walled sections exceeding the Class 3 `w/t` limit.
+trap: Design requires **deducting excess width** beyond the Semi-Compact limit (effective elastic modulus `Z_ee`).
+
+## Limit State Design
+subject: Steel Structures
+Design philosophy ensuring `Design Action (γ_f · Characteristic Load) ≤ Design Strength (f_k / γ_m)` for both **Strength** and **Serviceability** limit states.
+example: `IS 800:2007` uses `γ_f = 1.0` for serviceability checks (deflection, vibration) and factored loads for collapse checks.
+trap: IS 800:2007 is primarily Limit State Method, yet **still retains** the Working Stress Design (WSD) approach!
