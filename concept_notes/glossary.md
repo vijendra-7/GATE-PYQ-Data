@@ -122,6 +122,54 @@ Referential-integrity policy declared on the **child table**: deleting a parent 
 example: Deleting `(2, 4)` from `T(A PK, C FK→A)` cascades to `(5, 2), (7, 2)`, which then cascades to `(9, 5)`.
 trap: Policies (`CASCADE`, `SET NULL`, `SET DEFAULT`, `NO ACTION`) are declared in the **child** table, independently for `DELETE` and `UPDATE`.
 
+## Functional Dependency
+subject: DBMS
+A schema-level constraint `X → Y` holding iff every pair of tuples agreeing on `X` also agrees on `Y` (`t₁[X] = t₂[X] ⇒ t₁[Y] = t₂[Y]`).
+example: In `Students(sid, district, state)`, `district → state` holds, while `state → district` fails (one state has many districts).
+trap: One violating instance proves `X → Y` is **false** on the schema, but a satisfying instance **never** proves it holds on the schema!
+
+## Trivial FD
+subject: DBMS
+A functional dependency `X → Y` where **`Y ⊆ X`**. Holds automatically in every instance of every relation.
+example: `A → A`, `AB → A`, and `ABCD → AB` are all trivial FDs.
+trap: Trivial FDs carry zero schema constraint information — drop them when finding keys or decomposing relations.
+
+## Non-Trivial FD
+subject: DBMS
+A functional dependency `X → Y` where **`Y ⊈ X`** (at least one attribute on the RHS is not in the LHS).
+example: `AB → AC` and `A → AB` are non-trivial even though LHS and RHS overlap (`A`).
+trap: Non-trivial does **not** require `X ∩ Y = ∅` — that stricter case is called a *completely non-trivial* FD!
+
+## Completely Non-Trivial FD
+subject: DBMS
+A functional dependency `X → Y` (per Ullman) whose LHS and RHS are completely disjoint: **`X ∩ Y = ∅`**.
+example: `title year → length` is completely non-trivial; `title year → year length` is only non-trivial.
+trap: **"Semi-trivial FD"** is a debunked myth — it does not exist in standard DBMS textbooks.
+
+## Armstrong's Axioms
+subject: DBMS
+The complete set of 3 primary FD inference rules: **Reflexivity** (`Y ⊆ X ⇒ X→Y`), **Augmentation** (`X→Y ⇒ XZ→YZ`), and **Transitivity** (`X→Y, Y→Z ⇒ X→Z`).
+example: From `A → B` and `B → C`, Transitivity derives `A → C`; Augmentation with `D` derives `AD → BD`.
+trap: **LHS split** (`XY → Z ⇒ X → Z`) is **NOT** valid — only the RHS can be split!
+
+## Pseudotransitivity
+subject: DBMS
+Derived FD inference rule: if `X → Y` and `WY → Z`, then **`WX → Z`**.
+example: Given `A → B` and `BC → D`, augmenting `A → B` with `C` gives `AC → BC`, then transitivity yields `AC → D`.
+trap: Don't drop `W`! `A → B` and `BC → D` give `AC → D`, **not** `A → D`.
+
+## Attribute Closure
+subject: DBMS
+`X⁺` (or `X_F⁺`) — the set of **all** attributes functionally determined by `X` under FD set `F` (computed via Algorithm 3.7).
+example: For `F = {A → B, B → C, BC → D}`, `A⁺ = {A, B, C, D}` (push out until no new FD applies).
+trap: Just because `AB → ABC` is valid does **NOT** mean `(AB)⁺ = {A, B, C}` — keep pushing until fixed point!
+
+## Essential Attribute
+subject: DBMS
+An attribute that **never appears on the RHS** of any FD in `F`; therefore it **must belong to every Candidate Key**.
+example: In GATE 2005 Q78 (`{A→B, BC→D, E→C, D→A}` on `ABCDEH`), `E` and `H` never appear on RHS → every CK contains `EH`.
+trap: Check **every** FD's RHS carefully (e.g., `E → ABC` puts `A` on RHS, so `A` is *not* essential!).
+
 ## Alphabet
 subject: TOC
 A finite, non-empty set of symbols `Σ`. `Σ*` is the set of all finite strings over `Σ` including `ε`.
