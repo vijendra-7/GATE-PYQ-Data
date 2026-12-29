@@ -31,7 +31,8 @@ Two classic infinite-comparison languages proved non-regular via explicit [[Fool
 ### Example 1 · [[Balanced Parentheses]] over `Σ = { (, ) }`
 
 ```formula
-w is balanced  ⇔  (i) #( = #) in w,   AND   (ii) ∀ prefix y of w:  #( ≥ #)
+\text{(i) } \#(\, = \#) \text{ in } w
+\text{(ii) } \forall\,\text{prefix } y \text{ of } w:\; \#(\, \ge \#)
 ```
 
 - **Sample strings in `L`:** `ε`, `()`, `()()`, `(())`, `((()))`, `(()())(()())`.
