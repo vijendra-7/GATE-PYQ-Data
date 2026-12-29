@@ -661,3 +661,39 @@ subject: Steel Structures
 Design philosophy ensuring `Design Action (γ_f · Characteristic Load) ≤ Design Strength (f_k / γ_m)` for both **Strength** and **Serviceability** limit states.
 example: `IS 800:2007` uses `γ_f = 1.0` for serviceability checks (deflection, vibration) and factored loads for collapse checks.
 trap: IS 800:2007 is primarily Limit State Method, yet **still retains** the Working Stress Design (WSD) approach!
+
+## HSFG Bolt
+subject: Steel Structures
+**High Strength Friction Grip** bolt (grades `8.8S`, `10.9S`) tightened to proof load `F₀ = 0.7 f_ub A_nb` so shear is transferred by **friction** between clamped plies before slip.
+example: M20 Gr `8.8S` (`A_nb = 245 mm²`) has proof load `F₀ ≈ 137 kN`; in a double-cover butt joint (`n_e = 2`, `μ_f = 0.3`, `γ_mf = 1.25`), `V_dsf = 65.87 kN`/bolt.
+trap: At **ultimate loads after major slip**, HSFG bolts behave like bearing-type connections — bearing must still be checked!
+
+## Long Joint
+subject: Steel Structures
+A bolted/riveted joint whose length between the first and last fastener rows along the load direction exceeds **`15d`** (`l_j > 15d`).
+example: For `d = 20 mm` and `l_j = 400 mm` (`20d > 15d`), `β_lj = 1.075 − 0.005(20) = 0.975`.
+trap: `β_lj` is bounded inside **`[0.75, 1.0]`** — and end bolts fail progressively first (*unbuttoning*)!
+
+## Slip Factor
+subject: Steel Structures
+Effective coefficient of friction (`μ_f`) between faying surfaces of an HSFG connection (ratio of slip load per interface to proof load).
+example: Untreated steel `μ_f = 0.20` · clean mill scale `0.33` · sand blasted `0.48` · grit blasted `0.50` · hot-dip galvanized/red lead `0.10`.
+trap: Higher `μ_f` linearly increases slip resistance `V_dsf = μ_f n_e K_h F₀ / γ_mf` — painted or galvanized surfaces slash it to `0.10`!
+
+## Prying Action
+subject: Steel Structures
+Additional tensile force (`Q`) induced in bolts of flexible tension connections (e.g., T-hangers) due to flange bending and contact prying stresses at the outer tips.
+example: Total bolt force becomes `T = T_e + Q`, where `Q ≈ T_e l_v / (2l_e)` (IS 800:2007 Cl. 10.4.7).
+trap: Thickening or stiffening the flange kills bending deformation and makes `Q ≈ 0`.
+
+## Block Shear
+subject: Steel Structures
+Combined tearing failure mode where a block of plate material detaches via **shear failure on one plane + tension failure on the perpendicular plane**.
+example: Common in gusset plates and tension angles using few high-strength bolts or insufficient end distance.
+trap: Check **both** shear-yield + tension-rupture and shear-rupture + tension-yield (covered quantitatively in Tension Members, Ch. 4).
+
+## Pin Connection
+subject: Steel Structures
+Hinged structural joint using a cylindrical mild-steel pin (`9–330 mm` dia) to allow rotation or reduce static indeterminacy.
+example: Non-removable pin diameter is sized from bending: `d = (21.33 M_u / π f_yp)^(1/3)`, then checked for shear and bearing.
+trap: **Flexure** (not shear!) is the most critical failure mode in pin connections because bar clearances create bending lever arms.
