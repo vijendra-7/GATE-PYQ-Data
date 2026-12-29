@@ -36,7 +36,9 @@ For unequal angle sections, the principal axes u-u (major) and v-v (minor) do no
 Thin plate elements subjected to compression or shear may suffer **[[Local Buckling]]** before the member reaches yield stress. Adopting thicker plates keeps `w/t` within IS 800:2007 Table 2 limits.
 
 ```formula
-f_cr = Kπ²E / [12(1−μ²)(b/t)²]   ·   τ_cr = Kπ²E / [12(1−μ²)(d/t_w)²]   ·   ε = √(250 / f_y)
+f_{cr} = \frac{K\pi^2 E}{12(1-\mu^2)(b/t)^2}
+\tau_{cr} = \frac{K\pi^2 E}{12(1-\mu^2)(d/t_w)^2}
+\varepsilon = \sqrt{\frac{250}{f_y}}
 ```
 
 - **Internal elements:** attached along **both** longitudinal edges (e.g., web of I-section, flanges & web of box section).
@@ -64,7 +66,7 @@ IS 800 specifies no hard minimum, but practice uses 6 mm for main members and 5 
 ```
 
 ```quiz
-q: Q.1 — When rolled steel sections are used, local web buckling check is usually not very critical because:
+q: Q1 — When rolled steel sections are used, local web buckling check is usually not very critical because:
 a | Web stiffeners are in-built in rolled sections. | Standard rolled sections do not have built-in stiffeners.
 *b | Depth-to-thickness ratio (d/t_w) of the web is appropriately adjusted. | Correct! Standard rolled sections already limit web d/t_w safely.
 c | Web depths available are small. | Deep rolled beams (like ISMB 600) do exist.
@@ -101,7 +103,7 @@ caption: Moment–rotation (M–θ) curves and design moment formulas for Classe
 | `ISA 80×80×8` | `b/t = d/t = 10 (< 10.5)` · `(b+d)/t = 20 (< 25)` | **Compact** |
 
 ```quiz
-q: Q.4 — Cross-section that develops plastic moment M_p but has inadequate rotation capacity for plastic mechanism due to local buckling:
+q: Q2 — Cross-section that develops plastic moment M_p but has inadequate rotation capacity for plastic mechanism due to local buckling:
 a | Plastic section | Plastic sections DO have sufficient rotation capacity to redistribute moments.
 *b | Compact section | Correct! Class 2 (Compact) develops M_p but cannot rotate enough for a plastic mechanism.
 c | Semi-compact section | Semi-compact only reaches f_y at the extreme fiber (M_d = Z_e f_y).
@@ -109,7 +111,7 @@ d | Slender section | Slender sections buckle locally even before reaching yield
 ```
 
 ```summary
-Q.3 takeaway: Section classification depends on ALL three — yield strength (via ε), web d/t_w, and flange b/t_f.
+Section classification depends on ALL three — yield strength (via ε), web d/t_w, and flange b/t_f.
 ```
 
 ## 4. Modes of Failure in Beams
@@ -149,13 +151,13 @@ Floor/slab framing restrains a beam laterally against LTB; unrestrained cantilev
 - **Stiffness design criteria:** serviceability — deflection, vibration, distortion, sagging, ponding.
 
 ```formula
-Design Action (Factored Load = γ_f × Characteristic Load)  ≤  Design Strength (f_k / γ_m)
+\text{Design Action } (\gamma_f \cdot \text{Char. Load}) \;\le\; \text{Design Strength } \left(\frac{f_k}{\gamma_m}\right)
 ```
 
 In **[[Limit State Design]]**, `IS 800:2007` adopts LSM as its primary basis while still retaining the Working Stress Design (WSD) approach.
 
 ```quiz
-q: Q.2 — For calculating design wind speed (IS 875 Part 3), the k₁ factor is called:
+q: Q3 — For calculating design wind speed (IS 875 Part 3), the k₁ factor is called:
 *a | Risk factor | Correct! k₁ = Risk/probability factor, k₂ = Terrain/height/structure size factor, k₃ = Topography factor.
 b | Terrain, height factor | Terrain, height & structure size factor is k₂.
 c | Topography factor | Topography factor is k₃.
@@ -163,7 +165,7 @@ d | Importance factor | Importance factor belongs to seismic design (IS 1893), n
 ```
 
 ```quiz
-q: Q.5 — Partial factor of safety for the limit state of serviceability in steel design is:
+q: Q4 — Partial factor of safety for the limit state of serviceability in steel design is:
 *a | 1 | Correct! Serviceability checks use unfactored working loads (γ_f = 1.0).
 b | 1.15 | 1.15 is γ_m for steel material yielding in RCC (IS 456), not serviceability γ_f.
 c | 1.5 | 1.5 is γ_f for strength limit state DL + LL combinations.
@@ -174,10 +176,10 @@ d | None of these | Option A (1) is exact.
 LSD treats loads and strengths as probabilistic variants with separate partial safety factors — though more complex theory increases design-error risk vs WSM.
 ```
 
-## 6. Objective Brain Teasers (Q.1 – Q.8)
+## 6. Quick Concept Check
 
 ```quiz
-q: Q.6 — Fire resistance of a steel member is a function of: (1) Mass, (2) Geometry, (3) Support condition, (4) Actions subjected:
+q: Q5 — Fire resistance of a steel member is a function of: (1) Mass, (2) Geometry, (3) Support condition, (4) Actions subjected:
 a | 1 and 2 | Incomplete — support conditions and applied actions also govern fire resistance.
 b | 1, 2 and 3 | Also depends on applied actions/stress level.
 c | 1, 2 and 4 | Also depends on end support/restraint conditions.
@@ -185,19 +187,17 @@ c | 1, 2 and 4 | Also depends on end support/restraint conditions.
 ```
 
 ```quiz
-q: Q.8 — Assertion (A): Transverse & longitudinal frames take equal earthquake forces. Reason (R): Earthquake force ∝ floor mass.
-a | Both true, R explains A | Book key marks B — R does not explain why orthogonal directions are equal.
-*b | Both true, R does NOT explain A | Matches book answer key (B): R states mass proportionality only.
-c | A true, R false | Book treats both statements as true.
-d | A false, R true | Book treats both statements as true.
+q: Q6 — Assertion (A): Transverse & longitudinal frames take equal earthquake forces. Reason (R): Earthquake force ∝ floor mass.
+a | Both true, R explains A | R states mass proportionality only — does not explain why orthogonal directions are equal.
+*b | Both true, R does NOT explain A | Correct! R explains floor-force magnitude, not equality across orthogonal frames.
+c | A true, R false | Both statements are true.
+d | A false, R true | Both statements are true.
 ```
 
-**Complete Book Answer Key (p. 15):** `1.(b)  2.(a)  3.(d)  4.(b)  5.(a)  6.(d)  7.(a)*  8.(b)`
-
 ```aside
-label: *Book check on Q.7.
+label: Through-type vs Deck-type truss bridge.
 tone: warn
-Statement I says "A through type truss bridge is supported at the level of upper chord" — structurally, a through-type bridge carries its deck at the LOWER chord (deck-type is at the upper chord). The book prints key (a), so note this discrepancy!
+A **through-type** truss bridge carries its deck at the **lower chord**, whereas a **deck-type** truss bridge carries its deck at the **upper chord**. (Some textbook MCQs mislabel this!)
 ```
 
 ```summary
