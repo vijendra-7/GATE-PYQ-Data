@@ -8,7 +8,8 @@ caption: Containment hierarchy from all non-empty attribute subsets down to Supe
 ```
 
 ```formula
-Superkey:  X⁺ = R    |    Candidate Key:  X⁺ = R  ∧  (∀ Y ⊂ X,  Y⁺ ≠ R)
+\text{Superkey: } X^+ = R
+\text{Candidate Key: } X^+ = R \;\land\; \forall\, Y \subset X,\; Y^+ \neq R
 ```
 
 | Property | Meaning / Shortcut |
@@ -47,7 +48,7 @@ A [[Primary Key]] is simply one [[Candidate Key]] chosen by the designer; FDs al
 Whenever a known superkey `X` is functionally determined by `Y`, transitivity instantly promotes `Y` to a superkey.
 
 ```formula
-X is SK  ∧  Y → X   ⇒   Y is SK   (CK if Y is also minimal)
+X \text{ is SK} \;\land\; Y \to X \implies Y \text{ is SK} \quad (\text{CK if } Y \text{ is also minimal})
 ```
 
 ### Worked Example · `R(A, B, C, G, H, I)`
