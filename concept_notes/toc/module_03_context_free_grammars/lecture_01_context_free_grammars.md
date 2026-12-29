@@ -8,7 +8,8 @@ caption: Nested Chomsky hierarchy (Types 0–3) showing each grammar family and 
 ```
 
 ```formula
-G = (V, Σ, P, S)   ·   P ⊆ V × (V ∪ Σ)*   ·   S ∈ V   ·   V ∩ Σ = ∅
+G = (V, \Sigma, P, S)
+P \subseteq V \times (V \cup \Sigma)^* \quad\cdot\quad S \in V \quad\cdot\quad V \cap \Sigma = \emptyset
 ```
 
 | Automaton Term | Grammar Counterpart |
@@ -33,7 +34,7 @@ The [[Chomsky Hierarchy]] places Type-2 (CFG / PDA) strictly above Type-3 (Regul
 A [[Derivation]] starts from the start symbol `S`, applies **exactly one** production rule per step, and stops once only terminals remain.
 
 ```formula
-L(G) = { w ∈ Σ* | S ⇒* w }
+L(G) = \{\, w \in \Sigma^* \mid S \Rightarrow^* w \,\}
 ```
 
 ### Derivation Length Trap (P43–P44)
