@@ -3,7 +3,7 @@
 A **[[Functional Dependency]]** (`X → Y`) is a schema-level integrity constraint generalizing the concept of a key over a [[Relation]].
 
 ```formula
-X → Y  ⇔  ∀ t₁, t₂ ∈ r(R):  t₁[X] = t₂[X]  ⇒  t₁[Y] = t₂[Y]
+X \to Y \iff \forall\, t_1, t_2 \in r(R):\; t_1[X] = t_2[X] \implies t_1[Y] = t_2[Y]
 ```
 
 ```figure
