@@ -96,7 +96,8 @@ Notice B never appears on any RHS in GATE 2006 Q70 — only sets containing B ca
 ## 5. Superkeys, Candidate Keys & Essential Attributes
 
 ```formula
-Superkey:  X⁺ = R    |    Candidate Key:  X⁺ = R  ∧  (∀ Y ⊂neq X,  Y⁺ ≠ R)
+\text{Superkey: } X^+ = R
+\text{Candidate Key: } X^+ = R \;\land\; \forall\, Y \subsetneq X,\; Y^+ \neq R
 ```
 
 - In Ullman & most GATE questions, bare **"Key" ≡ [[Candidate Key]]**.
