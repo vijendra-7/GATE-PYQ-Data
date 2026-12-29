@@ -146,7 +146,7 @@ Even though RISC writes 4 instructions instead of 1 (MUL 2,2,5), uniform 1-cycle
 The **[[CPU Performance Equation]]** explains the exact tug-of-war between [[CISC]] and [[RISC]].
 
 ```formula
-Time / Program  =  (Time / Cycle)  ×  (Cycles / Instruction)  ×  (Instructions / Program)
+\frac{\text{Time}}{\text{Program}} = \frac{\text{Time}}{\text{Cycle}} \times \frac{\text{Cycles}}{\text{Instruction}} \times \frac{\text{Instructions}}{\text{Program}}
 ```
 
 | Approach | Minimizes | Sacrifices |
