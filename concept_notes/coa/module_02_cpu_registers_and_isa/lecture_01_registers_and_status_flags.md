@@ -100,7 +100,8 @@ When a question specifies "two 2's complement numbers" vs "unsigned", the ALU's 
 | [[Overflow Flag]] (`OF`/`V`) | `Cₙ₋₁ ⊕ Cₙ = 1` (same sign in, flipped out) | Detects **2's comp** signed overflow |
 
 ```formula
-OF (V) = Cₙ₋₁ ⊕ Cₙ  =  (Aₘₛ₈ = Bₘₛ₈ = 0 ∧ Rₘₛ₈ = 1) ∨ (Aₘₛ₈ = Bₘₛ₈ = 1 ∧ Rₘₛ₈ = 0)
+OF\,(V) = C_{n-1} \oplus C_n
+= (A_{\text{MSB}}=B_{\text{MSB}}=0 \land R_{\text{MSB}}=1) \lor (A_{\text{MSB}}=B_{\text{MSB}}=1 \land R_{\text{MSB}}=0)
 ```
 
 ### Verified Addition Examples
