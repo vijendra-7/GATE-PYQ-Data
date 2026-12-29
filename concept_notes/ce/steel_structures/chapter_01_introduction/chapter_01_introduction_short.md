@@ -11,4 +11,4 @@ IS 800:2007 constants, plate limits, section classes & Objective Brain Teaser ke
 - **Section Classes (`M_d`):** Plastic `Z_p f_y` · Compact `Z_p f_y` · Semi-Compact `Z_e f_y` · Slender `Z_ee f_y`.
 - **Wind factors (`IS 875-3`):** `k₁` Risk · `k₂` Terrain/Height · `k₃` Topography.
 - **Serviceability `γ_f`:** **`1.0`**.
-- **Q.1–Q.8 Key:** `1.b · 2.a · 3.d · 4.b · 5.a · 6.d · 7.a* · 8.b` *(Q.7 caveat: through-type deck is at lower chord)*.
+- **Through-type vs deck-type bridge:** Through-type carries deck at **lower chord**; deck-type at **upper chord**.
