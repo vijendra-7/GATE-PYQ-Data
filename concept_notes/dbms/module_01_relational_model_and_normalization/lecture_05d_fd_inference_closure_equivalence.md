@@ -8,7 +8,7 @@ caption: Membership test pipeline — compute X_F⁺ and check whether every att
 ```
 
 ```formula
-F ⊨ (X → Y)   ⇔   Y ⊆ X_F⁺
+F \models (X \to Y) \iff Y \subseteq X_F^+
 ```
 
 | Given `F` & Query | Closure Check | Result |
@@ -63,7 +63,7 @@ Even for overlapping options like BD → CD, strip the shared attribute (D) and 
 The **[[FD Set Closure]]** `F⁺` is the set of **all FDs** derivable from `F` — *not* a set of attributes!
 
 ```formula
-F⁺  =  { f  |  F ⊨ f }
+F^+ = \{\, f \mid F \models f \,\}
 ```
 
 | Notation | Input | Output Type |
@@ -127,7 +127,7 @@ caption: Strict one-way covering (F⁺ ⊃ G⁺, asymmetric) compared with mutua
 ```
 
 ```formula
-F covers G   ⇔   ∀ (X → Y) ∈ G:  Y ⊆ X_F⁺
+F \text{ covers } G \iff \forall\,(X \to Y) \in G:\; Y \subseteq X_F^+
 ```
 
 ### Asymmetric Example · `F = {A → B, B → C}`, `G = {A → C, B → BC}`
@@ -151,7 +151,7 @@ To prove F does NOT cover G, a single failing FD in G whose RHS escapes X_F⁺ s
 **[[FD Set Equivalence]]** (`F ≡ G`) means both FD sets generate the exact same closure `F⁺ = G⁺`.
 
 ```formula
-F ≡ G   ⇔   F⁺ = G⁺   ⇔   (F covers G)  ∧  (G covers F)
+F \equiv G \iff F^+ = G^+ \iff (F \text{ covers } G) \;\land\; (G \text{ covers } F)
 ```
 
 | FD Sets | Verification | Verdict |
