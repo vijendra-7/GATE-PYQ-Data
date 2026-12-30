@@ -763,3 +763,75 @@ subject: Steel Structures
 Hinged structural joint using a cylindrical mild-steel pin (`9–330 mm` dia) to allow rotation or reduce static indeterminacy.
 example: Non-removable pin diameter is sized from bending: `d = (21.33 M_u / π f_yp)^(1/3)`, then checked for shear and bearing.
 trap: **Flexure** (not shear!) is the most critical failure mode in pin connections because bar clearances create bending lever arms.
+
+## Natural Join
+subject: DBMS
+Binary relational operator (`R₁ ⋈ R₂`) that pairs tuples having equal values on all same-named attributes and writes each shared attribute once; collapses to Cartesian product when schemas share no attribute names.
+example: `Student(Name, SSN, DOB, Grade) ⋈ Pay-Grade(Grade, Salary)` matches equal `Grade` values and keeps `Grade` once.
+trap: Dangling rows drop silently without NULL padding, and matching is by column name and value—never by row position.
+
+## Cartesian Product
+subject: DBMS
+Operation (`R × S`) pairing every tuple of `R` with every tuple of `S`, producing `|R| × |S|` tuples and `Degree(R) + Degree(S)` attributes.
+example: `S(a, b) = {(1, 2), (2, 2)}` and `R(c, d) = {(2, 3), (1, 2)}` share no column names, so `S ⋈ R = S × R` has 4 rows.
+trap: Disjoint schemas in a natural join yield `R × S`, NOT an empty relation.
+
+## Decomposition
+subject: DBMS
+Replacing a relation schema `R` with a collection of sub-schemas `D = {R₁, R₂, …, Rₘ}` where each `Rᵢ ⊆ R` and `⋃ Rᵢ = R`, to reduce redundancy and anomalies.
+example: Splitting `R(Name, SSN, DOB, Grade, Salary)` into `S(Name, SSN, DOB, Grade)` and `T(Grade, Salary)`.
+trap: Sub-schemas do not need to be disjoint; overlap is essential for lossless joins.
+
+## Attribute Preservation
+subject: DBMS
+Mandatory validity condition of any decomposition requiring `⋃ Rᵢ = R` with every `Rᵢ ⊆ R` so no original attribute is dropped and no new attribute is invented.
+example: For `R(a, b, c, d, e)`, `D₁(ab, cd, e)` is valid, `D₂(ab, cd)` drops `e`, and `D₃(ab, cde, af)` invents `f`.
+trap: Attribute preservation guarantees no lost columns—it does NOT guarantee a lossless join.
+
+## Lossless-Join Decomposition
+subject: DBMS
+A decomposition `D = {R₁, …, Rₘ}` such that `Π_{R₁}(r) ⋈ … ⋈ Π_{Rₘ}(r) = r` for every valid instance `r` satisfying `F`; for binary `{R₁, R₂}`, iff `(R₁ ∩ R₂) → R₁` or `R₂` in `F⁺`. Also called **Non-Additive Join Decomposition**.
+example: `R(A, B, C, D, E)` with `F = {A → BC, CD → E, B → D, E → A}` split into `{ABC, ADE}` is lossless because `A⁺ = ABCDE`.
+trap: Always verify on the schema (`F⁺`), never from a single sample instance.
+
+## Lossy Decomposition
+subject: DBMS
+A decomposition where `Π_{R₁}(r) ⋈ … ⋈ Π_{Rₘ}(r) ⊃ r` for at least one valid instance `r`, generating spurious tuples and destroying factual precision.
+example: `R(a, b, c)` with `F = {a → b, a → c}` split into `{ab, bc}` yields 6 rows on `{(2,3,4), (3,3,5), (4,3,5)}`.
+trap: Lossy does NOT mean losing original rows—original rows remain inside the join alongside fake rows.
+
+## Spurious Tuple
+subject: DBMS
+An extra, incorrect row created by natural-joining projections of a lossy decomposition that never existed in the original relation.
+example: Joining `R₁(A, B, C)` and `R₂(B, C, D)` creates `(4, 2, 3, 5)` from `(4, 2, 3)` and `(2, 3, 5)` even though it was not in `R`.
+trap: Spurious tuples corrupt query answers because they are indistinguishable from real rows after the join.
+
+## Dependency Preservation
+subject: DBMS
+Property of a decomposition where `(⋃ Fᵢ)⁺ = F⁺`, allowing every FD in `F` to be enforced inside individual sub-relations without performing joins.
+example: `R(A, B, C)` with `F = {A → B, B → C, A → C}` split into `{AB, BC}` preserves `A → C` via transitivity without joining.
+trap: An FD need not sit physically inside one table to be preserved—logical implication from `⋃ Fᵢ` suffices.
+
+## FD Projection
+subject: DBMS
+The set `Fᵢ = { X → Y ∈ F⁺ | X ∪ Y ⊆ Rᵢ }` of all functional dependencies from the full closure `F⁺` whose attributes lie completely inside sub-schema `Rᵢ`.
+example: On `R₁(A, B, C)` for `F = {A → BC, CD → E, B → D, E → A}`, `F₁ = {A → BC, BC → A}` even though `BC → A` is not written in `F`.
+trap: Projecting only from `F` instead of `F⁺` misses hidden transitive FDs and misclassifies decompositions.
+
+## Update Anomaly
+subject: DBMS
+Inconsistency created when one redundant copy of a fact is modified without updating every other copy in the relation.
+example: Changing `Comp. Sci.` building from `Taylor` to `Watson` for Katz while leaving Srinivasan and Brandt at `Taylor`.
+trap: NULL values cannot prevent update anomalies.
+
+## Insertion Anomaly
+subject: DBMS
+Inability to insert independent parent data without child data (Type 2, blocked by non-NULL primary keys) or having to repeat parent attributes consistently on every new child row (Type 1).
+example: Cannot store a new `Music`-style department (`Herapheri, 500`) with zero employees in `Emp-Dep` because `ID` cannot be NULL.
+trap: Adding dummy rows with `NULL` primary keys violates Entity Integrity.
+
+## Deletion Anomaly
+subject: DBMS
+Unintended loss of independent parent information when deleting the last child tuple referencing it.
+example: Deleting `Mozart` from `Emp-Dep` erases `(Music, Packard, 80000)` because no other employee belongs to `Music`.
+trap: Decomposing parent facts into a separate table eliminates deletion anomalies completely.
