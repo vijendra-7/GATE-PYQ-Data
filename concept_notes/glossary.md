@@ -1039,3 +1039,33 @@ subject: DBMS
 Binary derived operator `R ÷ S` (valid when `∅ ⊂ attrs(S) ⊂ attrs(R)`) returning the largest relation `Q` on `attrs(R) − attrs(S)` with `Q × S ⊆ R`.
 example: `A(sno, pno) ÷ B2(pno)` with `B2 = {p2, p4}` yields `{s1, s4}`.
 trap: Expresses "for ALL tuples in S", not "only S" and not "at least one in S"; non-maximal subsets are wrong.
+
+## Healy's Division
+subject: DBMS
+The pure basic-operator implementation of division: `r ÷ s = π_{R−S}(r) − π_{R−S}((π_{R−S}(r) × s) − r)`, using only `π`, `×`, and `−`.
+example: Subtracting `R` from `π_Kid(R) × S` reveals every `(Kid, Game)` absence; projecting `Kid` gives disqualified kids.
+trap: Attribute order inside `(π_{R−S}(r) × s) − r` must match `r` before taking set difference `−`.
+
+## Maier's Division
+subject: DBMS
+The intersection-based view of division: `r₁(A, B) ÷ r₂(B) = ⋂_{t ∈ r₂} π_A(σ_{B = t}(r₁))`, intersecting the `A`-sets paired with each individual `t ∈ r₂`.
+example: For `S = {b₁, b₂}`, `A₁ = {1, 2, 3}`, `A₂ = {1, 2, 4}`, `R ÷ S = A₁ ∩ A₂ = {1, 2}`.
+trap: Depends on enumerating the instance rows of `r₂`, so unlike Healy's formula it cannot be written as one fixed-length static RA query.
+
+## Left Outer Join
+subject: DBMS
+An outer join (`R ⟕ S`) that keeps every matched tuple plus all dangling [[Tuple]]s from the left [[Relation]] `R`, padded with [[NULL]] for `S`'s columns.
+example: `(r ⋈ s) ∪ ((r − π_R(r ⋈ s)) × {(null, …, null)})`.
+trap: Non-commutative: `R ⟕ S ≠ S ⟕ R` in general.
+
+## Right Outer Join
+subject: DBMS
+An outer join (`R ⟖ S`) that keeps every matched tuple plus all dangling [[Tuple]]s from the right [[Relation]] `S`, padded with [[NULL]] for `R`'s columns.
+example: `A RIGHT OUTER JOIN B ON A.id = B.id` preserves all rows of `B` and fills unmatched `A` columns with [[NULL]].
+trap: Reading the bowtie symbol backwards: `⟖` has extending bars on the **right** side, preserving `S` (not `R`).
+
+## Full Outer Join
+subject: DBMS
+An outer join (`R ⟗ S`) that equals `(R ⟕ S) ∪ (R ⟖ S)`, preserving matched pairs plus dangling [[Tuple]]s from **both** `R` and `S`.
+example: For `R(name, phone) = {(A,B),(C,D)}` and `S(name, email) = {(A,F),(G,H)}`, yields `(A,B,F)`, `(C,D,NULL)`, `(G,NULL,H)`.
+trap: Commutative on matching rows up to column ordering, unlike `⟕` and `⟖`.
