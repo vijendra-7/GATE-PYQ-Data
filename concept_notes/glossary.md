@@ -1179,3 +1179,27 @@ subject: DBMS
 A query-optimization rewrite that inserts `π` on only the required join/output [[Attribute]]s before the next join, eliminating duplicate join keys and unneeded columns.
 example: `π_{color}(B ⋈ π_{bid}(R ⋈ σ_{sname='Lubber'}(S)))` deduplicates repeated `bid` values before joining `Boats`.
 trap: Never drop an [[Attribute]] needed by an outer `σ`, `⋈`, or final `π`.
+
+## Domain Relational Calculus
+subject: DBMS
+A declarative relational calculus variant whose variables range over individual attribute domain values rather than whole tuples; its safe fragment has the same expressive power as Safe TRC and Relational Algebra.
+example: `{ <s, n> | ∃r, a (<s, n, r, a> ∈ Sailors ∧ r > 7) }`
+trap: Marked "not required for GATE" in this lecture, though its expressive equivalence `Safe DRC ≡ Safe TRC ≡ RA` is frequently tested.
+
+## Unsafe Query
+subject: DBMS
+A syntactically valid TRC query that can return tuples containing values outside the active database domain (typically infinitely many over infinite domains) and cannot be expressed in basic Relational Algebra.
+example: `{ t | t ∉ S }`, `{ S | ¬(S ∈ Sailors) }`, and `{ s.rollNo | ¬student(s) }`.
+trap: Infinite output always implies unsafe, but unsafe does not always imply infinite output when domains are finite.
+
+## Active Domain
+subject: DBMS
+The finite set of all constant values actually appearing in the current instances of the database relations referenced by a query (plus any literal constants in the query itself).
+example: For `Student = { (s1, a), (s2, a), (s3, b) }`, the active domain is `{ s1, s2, s3, a, b }`.
+trap: Returning `(s1, b)` uses active-domain values and can be safe even though no row `(s1, b)` exists in `Student`.
+
+## Relational Completeness
+subject: DBMS
+The benchmark defined by E. F. Codd stating that a query language is relationally complete if it is at least as expressive as basic Relational Algebra (`{σ, Π, ×, ∪, ρ, −}`), equivalent to Safe TRC and Safe DRC.
+example: Codd's theorem proves `Safe DRC ≡ Safe TRC ≡ Relational Algebra`.
+trap: Do not confuse `Safe TRC` (`≡ RA`) with unrestricted `All TRC` (`> RA`).
