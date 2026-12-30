@@ -835,3 +835,15 @@ subject: DBMS
 Unintended loss of independent parent information when deleting the last child tuple referencing it.
 example: Deleting `Mozart` from `Emp-Dep` erases `(Music, Packard, 80000)` because no other employee belongs to `Music`.
 trap: Decomposing parent facts into a separate table eliminates deletion anomalies completely.
+
+## Successive Combining Method
+subject: DBMS
+A one-way heuristic for testing `k ≥ 3` decompositions by repeatedly merging two subrelations `Rᵢ, Rⱼ` whenever `Rᵢ ∩ Rⱼ` is a Superkey of `Rᵢ` or `Rⱼ`.
+example: Merging `{AB, BC, CD}` under `{A→B, B→C, C→D, D→A}`: `AB+BC → ABC`, `ABC+CD → ABCD` (lossless).
+trap: Getting stuck does NOT prove lossiness—it produces false negatives on examples like Ullman Ex 3.22 and the 5-relation counterexample.
+
+## Chase Algorithm
+subject: DBMS
+The exact (necessary and sufficient) tableau test (Algorithm 7.2) for whether any decomposition `ρ = {R₁, …, Rₖ}` is lossless under FD set `F`.
+example: Start with `aⱼ` where `Aⱼ ∈ Rᵢ` and distinct `bᵢⱼ` elsewhere; enforce `X → Y` until a row becomes `(a₁…aₙ)` (lossless) or stops changing (lossy).
+trap: Always keep distinct subscripts `bᵢⱼ` and update every cell sharing a `b` label when equating it to `aⱼ`.
