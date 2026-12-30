@@ -170,6 +170,60 @@ An attribute that **never appears on the RHS** of any FD in `F`; therefore it **
 example: In GATE 2005 Q78 (`{A→B, BC→D, E→C, D→A}` on `ABCDEH`), `E` and `H` never appear on RHS → every CK contains `EH`.
 trap: Check **every** FD's RHS carefully (e.g., `E → ABC` puts `A` on RHS, so `A` is *not* essential!).
 
+## Prime Attribute
+subject: DBMS
+An attribute of relation schema `R` that belongs to **at least one** Candidate Key (also called a *key attribute*).
+example: In `R(ABCD)` with CKs `{AB, BC}`, the prime attributes are `{A, B, C}`.
+trap: Always find **ALL** Candidate Keys before labeling attributes — missing one CK misclassifies a prime attribute as non-prime!
+
+## Non-Prime Attribute
+subject: DBMS
+An attribute of relation schema `R` that belongs to **NO** Candidate Key (also called a *non-key attribute*).
+example: In `R(ABC)` with `A → B, B → C` (unique CK `{A}`), the non-prime attributes are `{B, C}`.
+trap: A purely non-prime set can **never** determine a prime attribute (`NP → P` is mathematically impossible!).
+
+## Full Functional Dependency
+subject: DBMS
+A valid non-trivial FD `X → A` where **no proper subset** of `X` determines `A` (`∀ a ∈ X, (X − {a}) ↛ A`).
+example: In `EMP_PROJ`, `{Ssn, Pnumber} → Hours` is Full — neither `Ssn` nor `Pnumber` alone determines `Hours`.
+trap: Every valid non-trivial FD with a **single-attribute LHS** (`|LHS| = 1`, e.g., `B → C`) is automatically a Full FD!
+
+## Partial Functional Dependency
+subject: DBMS
+A valid non-trivial FD `X → A` where **some proper subset** `Y ⊂ X` already determines `A` (`∃ a ∈ X, (X − {a}) → A`).
+example: On `R(ABCD): AB → CD, B → C`, `AB → C` is Partial (since `B → C`), even though `B → C` itself is Full.
+trap: In the general definition, LHS need *not* be a CK and RHS may be prime — check validity (`A ∈ X⁺`) first!
+
+## Transitive FD
+subject: DBMS
+Under Korth's 5 rules, `α → A` is transitive iff `∃ β` with `α → β`, `β ↛ α`, `β → A`, `A ∉ α`, and `A ∉ β`.
+example: In `R(ABCD): A→B, B→C, C→D`, `A → D` is **both** Full (`|LHS|=1`) and Transitive (witness `β = B`).
+trap: Condition `β ↛ α` is mandatory — on `F={A→B, A→C}`, `AB → C` is Partial yet **NOT** transitive (since `A → AB`)!
+
+## Atomic Domain
+subject: DBMS
+A domain whose elements are treated as **indivisible single units** by queries and operations on the relation.
+example: An integer `Age` or whole string `Name` is atomic; a composite roll number parsed as `(dept, number)` is not.
+trap: Atomicity depends on **usage** — `CS0012` is atomic if kept whole, but **non-atomic** if queries slice `'CS'`!
+
+## First Normal Form
+subject: DBMS
+A relation schema is in **1NF** iff the domains of **all** its attributes are atomic (defined w.r.t. domains, not FDs).
+example: Every relation in the formal Relational Model satisfies 1NF trivially by definition.
+trap: 1NF checks **atomicity**; 2NF/3NF/BCNF check **non-trivial, simple FDs**.
+
+## Second Normal Form
+subject: DBMS
+A 1NF relation where **every non-prime attribute** is fully dependent on **every Candidate Key** (no `(Y ⊂neq CK) → NP`).
+example: `Invoice(inv_no, line_no, prod_no, prod_desc, qty)` with `prod_no → prod_desc` IS in 2NF (`NP → NP` is allowed!).
+trap: Partial FDs to **prime** attributes are 100% legal in 2NF (e.g., Codd P90); **C1** (`NP=∅`) and **C2** (`|CK|=1`) guarantee 2NF!
+
+## Simple FD
+subject: DBMS
+A functional dependency with a **single attribute on the RHS** (`X → y`), obtained via RHS decomposition.
+example: Splitting `A → BC` yields two simple FDs: `A → B` and `A → C`.
+trap: For simple non-trivial FDs, `β ⊄ α` and `α ∩ β = ∅` become strictly equivalent!
+
 ## Inclusion-Exclusion Principle
 subject: DBMS
 Counts the union of overlapping sets without double-counting: `|A ∪ B ∪ C| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + |A ∩ B ∩ C|`.
