@@ -967,3 +967,33 @@ subject: DBMS
 Security mechanism by which a DBMS restricts which parts of a database are visible or modifiable to different individuals or user groups, commonly enforced through external schemas (views).
 example: Allowing students to read `Courseinfo` (instructor names and counts) while blocking access to `Faculty.sal`.
 trap: Access control does not require duplicating tables — virtual views enforce restricted visibility over one shared base table.
+
+## Relational Algebra
+subject: DBMS
+A theoretical, procedural formal query language whose operands are relations and whose operators return new relation instances without modifying the original database (closed algebra).
+example: `π_{sname, rating}(σ_{rating > 8}(S2))`
+trap: Relational Algebra is procedural (specifies how step by step), unlike Relational Calculus and SQL which are declarative.
+
+## Selection Operator
+subject: DBMS
+A unary Relational Algebra operator (`σ_p(R)`) that filters tuples horizontally according to a single-tuple Boolean predicate `p`, keeping the degree unchanged.
+example: `σ_{pop > 0.5}(User)`
+trap: Because `σ` evaluates one tuple independently at a time, it cannot compare across rows (e.g., cannot directly express "find max marks").
+
+## Projection Operator
+subject: DBMS
+A unary Relational Algebra operator (`π_L(R)`) that filters columns vertically to the attribute list `L` in order and automatically eliminates duplicate tuples.
+example: `π_{age}(User)`
+trap: Cardinality `|π_L(R)|` equals `|R|` across all valid instances if and only if `L` is a Superkey of `R`.
+
+## Union Compatibility
+subject: DBMS
+The requirement for binary set operations (`∪`, `∩`, `−`) that two relations have the same degree and identical domains at every corresponding column position `i`.
+example: `Checking-Account(c-num, c-owner, c-balance)` and `Savings-Account(s-num, s-owner, s-balance)`.
+trap: Attribute names do NOT need to match; the left operand determines the output attribute names.
+
+## Rename Operator
+subject: DBMS
+A unary Relational Algebra operator (`ρ`, pronounced "rho") that renames a relation (`ρ_S(R)`), its attributes (`ρ_(B₁,…,Bₙ)(R)`), or both (`ρ_{S(B₁,…,Bₙ)}(R)`) without changing any tuples.
+example: `π_{R.uid1, R.uid2}(σ_{R.uid1=S.uid2 ∧ R.uid2=S.uid1}(ρ_R(T) × ρ_S(T)))` finds mutual Twitter follows (true friends).
+trap: Essential for **self-joins** (`T × ρ_{T₂}(T)`) where a table must be paired with a copy of itself.
