@@ -1,61 +1,63 @@
 ## 1. Formal Definition & Invalid REs
 
-**Theorem 1:** `L` is regular `⇔ ∃` RE `R` `⇔ ∃` [[DFA]] `⇔ ∃` [[NFA]]. Mapping is **many-to-one** (infinitely many REs per language).
+**Theorem 1:** `L` is regular `⇔ ∃` [[Regular Expression|RE]] `R` `⇔ ∃` [[DFA]] `⇔ ∃` [[NFA]] (mapping RE → Language is **many-to-one**: infinitely many REs per language, converse is FALSE).
 
-- **Atomic REs:** `∅ → {}`, `ε → {ε}`, `a ∈ Σ → {a}`. *(Note: `{ε} ≠ ∅`!)*
-- **Compound REs:** Union (`r + s` or `r | s`), Concat (`rs`), [[Kleene Star]] (`r*`), derived plus (`r⁺`), and fixed power (`a⁵`).
+- **3 Atomic REs:** `∅ → {}`, `ε → {ε}`, `a ∈ Σ → {a}`. *(Note: `{ε} ≠ ∅`!)*
+- **4 Compound rules:** Union (`r + s` ≡ `r | s` ≡ `r ∪ s` ≡ `r, s`), Concat (`rs`), [[Kleene Star]] (`r*`), Parentheses `(r)` (`L((r)) = L(r)`). Derived: `r⁺`, fixed power `r^c`.
 
 ```aside
 label: NOT valid REs!
 tone: warn
-Variable exponents like a^n, a^n b^m, a^n b^n are NOT regular expressions. Fixed powers (a⁵, a⁵⁰b¹⁰) and stars (a*b*) ARE valid.
+Variable exponents like `aⁿ`, `aⁿbᵐ`, `aⁿbⁿ` are **NOT** regular expressions. Fixed powers (`a⁴`, `a⁵`, `a¹⁰⁰`, `r^{Constant}`) and stars (`a*b*`) **ARE** valid.
 ```
 
 ## 2. Operator Precedence Ladder
 
-| Priority | Operator | Example |
-| :--- | :--- | :--- |
-| **1 (Highest)** | `( )` | `(GO)* ≠ GO*` |
-| **2** | `*` / `+` (plus) | `ab*c = a(b*)c` |
-| **3** | `·` (concat) | `a + b·c = a + (bc)` |
-| **4 (Lowest)** | `|` / `+` / `∪` | `ab*c|d = ((a(b*))c)|d` |
-
-```summary
-Classic trap: a + b·c gives {a, bc} — NOT (a + b)c = {ac, bc}!
-```
+| Priority | Operator | Example | Resulting Language |
+| :---: | :--- | :--- | :--- |
+| **1 (Highest)** | `( )` | `(GO)* ≠ GO*` | `{(GO)ⁿ}` vs `{GOⁿ}` |
+| **2** | `*` / `+` (plus) | `AB*A ≠ (AB)*A` | `{ABⁿA}` vs `{(AB)ⁿA}` |
+| **3** | `·` (concat) | `a + b·c = a + (bc)` | `{a, bc}` (NOT `{ac, bc}`) |
+| **4 (Lowest)** | `\|` / `+` / `∪` | `ab*c \| d = ((a(b*))c) \| d` | `{d} ∪ {abⁿc \| n ≥ 0}` |
 
 ## 3. Key Identities vs Common Mistakes
 
-| Identity | Result |
+| Identity | Result (Language) |
 | :--- | :--- |
 | `R + ∅` · `R · ε` | `R` (identities) |
-| `R · ∅` · `∅⁺` | `∅` (annihilator) |
-| `∅*` · `ε*` · `ε⁺` · `L⁰` | `ε` |
-| `r(s + t)` | `rs + rt` ✓ |
-| `(1 + 01⁺)*` | `(1 + 01)*` ✓ |
+| `R · ∅` · `∅⁺` | `∅` (annihilator; `∅⁺ = ∅¹ ∪ ∅² ∪ … = ∅`) |
+| `∅*` · `ε*` · `ε⁺` · `L⁰` | **`{ε}`** (`∅* = ∅⁰ ∪ ∅¹ ∪ … = {ε}`) |
+| `r(s + t)` | `rs + rt` *(distributive!)* |
+| `b*b*` · `b*εb*` | `b*` *(used in `b*(a+ε)b* = b*ab* + b*`)* |
+| `(1 + 01⁺)*` ≡ `1*(01⁺)*` | **`(1 + 01)*`** *(`⁺` redundant!)* |
+| `(0*1*)*` ≡ `a*(ba*)*` | **`Σ* = (a + b)*`** *(and `(a+b)*a*b* = Σ*`)* |
 
 ```aside
-label: 3 WRONG identities!
+label: 4 WRONG identities!
 tone: warn
-• r + st ≠ (r+s)(r+t) (union does NOT distribute over concat; a+bb ≠ {aa,ab,ba,bb}).
-• R + ε ≠ R ({aa} ≠ {aa, ε}).
-• a*b* ≠ {a^n b^n} (independent exponents n, m!).
+• `r + st ≠ (r+s)(r+t)` (`L(a+bb) = {a, bb}` ≠ `{aa, ab, ba, bb}`).
+• `R + ε ≠ R` in general (holds **iff** `ε ∈ L(R)` — fails for `R = 0`).
+• `a*b* ≠ {aⁿbⁿ}` and `a⁺b⁺ ≠ {aⁿbⁿ}` (independent `n, m`!).
+• `a* + b*` excludes `ab` (union of pure `a`s and pure `b`s only).
 ```
 
-## 4. Strings Containing 'a' & Key REs
+## 4. Strings Containing 'a' & Essential REs
 
 ```figure
 id: re_contains_a_views
-caption: Three equivalent ways to write 'contains a' — and why b*ab* is WRONG (exactly one 'a').
+caption: Three equivalent views for 'contains a' — Σ*aΣ* (any a), b*aΣ* (first a), Σ*ab* (last a). b*ab* is WRONG (exact one a).
 ```
 
-| Language | RE |
+| Language (`Σ = {a, b}` unless noted) | RE |
 | :--- | :--- |
-| At most one `a` | `b*(a + ε)b*` |
-| Even / Odd length | `(ΣΣ)*` / `(ΣΣ)*Σ` |
-| Start = End (`ε ∉ L`) | `aΣ*a + bΣ*b + a + b` |
-| Even `#a` over `{a, b}` | `(b + ab*a)* ≡ b*(ab*ab*)*` |
-| No `00` substring | `(1 + 01)*(0 + ε)` |
+| Exact length `4` over `{0,1}` | `(0+1)⁴ = Σ⁴` |
+| At most one `a` | `b* + b*ab* ≡ b*(a + ε)b*` |
+| Even / Odd / Multiple-of-3 length | `(ΣΣ)*` / `(ΣΣ)*Σ` / `(ΣΣΣ)*` |
+| Start ≠ End | `aΣ*b + bΣ*a` |
+| Start = End (`ε ∉ L`) | `aΣ*a + bΣ*b + a + b` *(keep `a+b`!)* |
+| Even `#a` (`Σ={a}` / `{a,b}`) | `(aa)*` / `(b + ab*a)* ≡ b*(ab*ab*)* ≡ (b*ab*a)*b*` |
+| Every `0` followed by `≥ 1` `1` | `(1 + 01)* ≡ 1*(01⁺)*` |
+| No `00` substring | `(1 + 01)*(0 + ε)` *(keep `0+ε`!)* |
 | Not ending `aa` | `ε + a + b + Σ*(ab + ba + bb)` |
 | No `ba` substring | `a*b*` |
 
@@ -65,15 +67,12 @@ caption: Three equivalent ways to write 'contains a' — and why b*ab* is WRONG 
 q: Does L(0*1) equal (A) all strings ending with 1, or (B) all strings with exactly one 1?
 a | Ending with 1 | Counterexample: '1011' ends with 1, yet is NOT in 0*1!
 b | Exactly one 1 | Counterexample: '0100' has exactly one 1, yet is NOT in 0*1!
-*c | Neither! (Exactly one 1, at the very end) | Correct! L(0*1) = {0^n 1 | n ≥ 0} — BOTH conditions at once.
+*c | Neither! (Exactly one 1, at the very end) | Correct! L(0*1) = {0ⁿ1 | n ≥ 0} — BOTH conditions at once.
+explain: `0*1` forces zero or more `0`s followed by **one final `1`**. `1011` refutes (A); `0100` refutes (B). Both conditions hold simultaneously.
+trap: Failing one option with a counterexample never proves the other option!
 ```
 
-```aside
-label: Short-string trap.
-For "start & end same", don't forget + a + b (length 1). For "not ending aa", don't forget ε + a + b!
-```
-
-## 6. R₁ = (b*aba*)* vs R₂ = (a*b*ab)*
+## 6. `R₁ = (b*aba*)*` vs `R₂ = (a*b*ab)*`
 
 | String | `R₁` | `R₂` | Result |
 | :--- | :---: | :---: | :--- |
@@ -87,9 +86,9 @@ For "start & end same", don't forget + a + b (length 1). For "not ending aa", do
 ```aside
 label: Trap on R₂!
 tone: warn
-R₂ is NOT "all strings ending with ab" — counterexample baab ends in ab yet is NOT in R₂!
+`R₂` is **NOT** *"all strings ending with `ab`"*: (1) `ε ∈ L(R₂)`, and (2) **`baab`** ends in `ab` yet is NOT in `R₂` (1 copy can't put `b` before `aa`; 2 copies of length 4 give only `abab`; `≥3` copies have length `≥ 6`).
 ```
 
 ```summary
-End of 5. Open the Short Note or move to 5B - FA to Regular Expressions.
+End of Lecture 5. Drill all 15 problems in the Practice deck, then open the Short Note.
 ```
