@@ -1,8 +1,8 @@
 ## 1. Language Recognition & Automata
 
-In TOC, we mostly recognize languages using theoretical mathematical machines (automata) — rules and notations, not physical hardware.
+In TOC, we recognize languages using theoretical mathematical machines (automata) — sets of rules, notations, and conventions, not physical hardware.
 
-A machine **M recognizes language L** iff: for every `w ∈ L`, M **accepts** `w`; and for every `x ∉ L`, M **rejects** `x`.
+A machine **`M` recognizes language `L`** iff it accepts **ALL & ONLY** the strings in `L`: every `w ∈ L` is **accepted**, and every `x ∉ L` is **rejected**.
 
 ```figure
 id: chomsky_hierarchy
@@ -14,7 +14,7 @@ caption: Figure 1 — Language classes & their recognizing automata (power incre
 | **Finite Automata (FA)** | Regular |
 | **Pushdown Automata (PDA)** | Context-Free (CFL) |
 | **Linear Bounded (LBA)** | Context-Sensitive (CSL) |
-| **Turing Machine (TM)** | Recursively Enumerable (RE) |
+| **Turing Machine (TM)** | Recursively Enumerable (RE / *Turing-recognizable*) |
 
 ```summary
 Power grows strictly from FA → PDA → LBA → TM.
@@ -22,34 +22,26 @@ Power grows strictly from FA → PDA → LBA → TM.
 
 ## 2. Anatomy & Working of an FA
 
-Every Finite Automaton is a 5-tuple `M = (Q, Σ, δ, q₀, F)` with an extremely limited (finite) memory.
+Every FA is a 5-tuple `M = (Q, Σ, δ, q₀, F)` *(some textbooks write `s` instead of `q₀`)* with finite memory: `Q` (states), `Σ` ([[Alphabet]]), `δ` ([[Transition Function]]), `q₀ ∈ Q` (start — incoming arrow with **no source**), `F ⊆ Q` ([[Accepting State|accepting states]], double circle — may be empty, singleton, or multiple).
 
-- **Q** — finite set of states
-- **Σ** — finite input [[Alphabet]]
-- **δ** — [[Transition Function]] (state, symbol → next state)
-- **q₀ ∈ Q** — unique initial (start) state (incoming arrow)
-- **F ⊆ Q** — set of accepting (final) states (double circle)
-
-### Input Tape & Acceptance
-
-- Input tape cells store **only symbols of Σ** — never write `ε` inside a cell!
-- Read head scans left-to-right, consuming one cell per transition.
-- **Language of M:** `L(M) = { w ∈ Σ* | M accepts w }`. Every FA recognizes **exactly one** language (possibly `∅`).
-- **[[Regular Language]]:** A language L is regular iff some FA recognizes it.
+- **3 parts:** Input Tape + Read Head + Finite Control.
+- **Input tape & `ε`:** Cells store **only symbols of `Σ`**. `w = ε` means **0 cells (empty tape)** — never write `ε` inside a cell!
+- **Reading a symbol** = move the read head to the next cell on the right.
+- **`L(M) = { w ∈ Σ* | M accepts w }`** (*ALL & ONLY* accepted strings — never list just 2 sample strings!). Every FA recognizes **exactly one** language.
 
 ```aside
 label: Watch out.
 tone: warn
-An FA does NOT accept the instant it passes through a final state — it accepts iff it ENDS in a final state after reading the entire string.
+An FA does NOT accept the instant it passes through a final state — it accepts iff it **ENDS** in a final state after reading the entire string (e.g., `00101` in odd `#1`s visits `q₁` twice yet finishes in `q₀` → REJECTED).
 ```
 
 ### Warm-Up Models
 
 | Model | Structure |
 | :--- | :--- |
-| **Electric Bulb** | 2 states (`nolight`, `light`) · Σ = `{0, 1}` |
-| **Fan Regulator** | 4 states (`0–3`) · Σ = `{C, A}` · F = `{2, 3}` |
-| **Automatic Door** | 2 states (`close`, `open`) · accepts strings ending with `L` or `R` |
+| **Electric Bulb** | 2 states (`nolight`, `light`) · `Σ = {0 (off), 1 (on)}` · `F = {light}` |
+| **Fan Regulator** | 4 states (`0–3`) · `Σ = {C, A}` · `F = {2, 3}` |
+| **Automatic Door** | 2 states (`close`, `open`) · `Σ = {L, R, N}` · ends with `L` or `R` |
 
 ```summary
 An FA accepts a string iff the entire input finishes on a double-circle state.
@@ -57,119 +49,79 @@ An FA accepts a string iff the entire input finishes on a double-circle state.
 
 ## 3. Formal DFA & Validity Checks
 
-Every rule for FAs applies to both DFAs and NFAs. The **only** difference is the transition function `δ`.
-
-`δ : Q × Σ → Q` *(total function)* — in a [[DFA]], **every state** on **every alphabet symbol** must have **exactly one** outgoing transition.
+`δ : Q × Σ → Q` *(total function)* — in a [[DFA]], **every state** on **every symbol of `Σ`** must have **exact one** outgoing arrow.
 
 | Case | Valid DFA? |
-| :--- | :--- |
+| :--- | :---: |
 | Missing transition for some `(q, a)` | **No** |
-| Two transitions for the same `(q, a)` | **No** |
+| Two transitions for the same `(q, a)` | **No** *(that's an [[NFA]])* |
 | `F = ∅` (no accepting states) | **Yes** (`L = ∅`) |
 | `F = Q` (all states accepting) | **Yes** (`L = Σ*`) |
 
 ```quiz
 q: If a DFA has 4 states, Σ = {0, 1}, complete transitions, and F = ∅, what is L(M)?
 a | Invalid DFA | F = ∅ is completely valid — a DFA does not need any final state.
-*b | ∅ (empty language) | Correct! No string can end in a final state, so L(M) = ∅ (empty language).
+*b | ∅ (empty language) | Correct! No string can end in a final state, so L(M) = ∅.
 c | {ε} | {ε} would require q₀ ∈ F, which is false since F = ∅.
+explain: `F ⊆ Q` explicitly permits `F = ∅`. As long as `δ : Q × Σ → Q` is total (every state has exactly one `0`-edge and one `1`-edge), the machine is a valid DFA recognizing `∅` (zero strings accepted).
+trap: Beginners often reject DFAs with `F = ∅` — missing transitions invalidate a DFA, NOT an empty accepting set!
 ```
 
 ```summary
 Exactly one arrow per symbol per state; F can be empty, full, or anything in between.
 ```
 
-## 4. Empty String (ε) & Design Rules
+## 4. Empty String (`ε`) & Design Rules
 
-How to handle `ε` correctly and think systematically before drawing any DFA.
-
-```aside
-label: Rule for ε.
-For w = ε, the tape is empty (nothing to read), so the DFA stays at q₀. Therefore, ε is accepted iff q₀ ∈ F.
-```
-
-### DFA Design Guidelines
-
-1. **Understand L first** — test small strings in L vs not in L before drawing.
-2. **Think state by state** — label each state with two facts: *what you already saw* | *what you're still waiting for*.
-3. **Ignorance → Self-loop** — if a symbol doesn't change your progress, loop on the same state.
-4. **Hopeless situation → Dead (trap) state** — if nothing ahead can ever save the string, transition to a non-final [[Dead State]] looping on all `Σ`.
-5. **Complete every state** — check every symbol in `Σ` leaves every state exactly once.
-
-```aside
-label: Minimal DFA.
-Every regular language has infinitely many equivalent DFAs, but a unique minimal DFA (fewest possible states).
-```
-
-```summary
-ε ∈ L(M) ⇔ q₀ ∈ F. Self-loop for ignorance; dead state for hopeless prefixes.
-```
+- **Rule for `ε`:** Empty tape → nothing to read → stay at `q₀`. Hence **`ε ∈ L(M) ⇔ q₀ ∈ F`**.
+- **Design flow:** (1) Understand `L` (test valid vs invalid strings); (2) Label states by *what you saw* vs *what you're waiting for* (underline notation: `w x̲`); (3) **Ignorance → self-loop**; (4) **Hopeless → [[Dead State]]** looping `Σ`; (5) Complete every `(state, symbol)`.
+- **Minimal DFA:** Every [[Regular Language]] has infinitely many DFAs, but a **unique [[Minimal DFA]]** (up to state renaming).
 
 ## 5. Starts With, Substring & Ends With
-
-The three foundational string-pattern DFAs — know the minimal state counts and transitions cold.
 
 ```figure
 id: dfa_ends_01
 caption: Figure 2 — Minimal DFA for strings ending with 01. For contains 01, turn q₂'s outgoing 0,1 into a self-loop.
 ```
 
-| Language | Type | Min States |
-| :--- | :--- | :--- |
-| Starts with `a` | Prefix | `3` (incl. dead) |
-| Starts with `ab` | Prefix | `4` (incl. dead) |
-| Contains `a` | Substring | `2` |
-| Contains `01` | Substring | `3` |
-| Contains `001` | Substring | `4` |
-| Contains `000` | Substring | `4` |
-| Ends with `a` | Suffix | `2` |
-| Ends with `01` | Suffix | `3` |
+| Language (`\|Σ\| ≥ 2`) | Type | Min States | Key Trap |
+| :--- | :--- | :---: | :--- |
+| Starts with `a` / `ab` | Prefix | `3` / `4` | `q₁` (`a`) on `a` → **Dead** (not loop!) |
+| Contains `a` / `01` / `001` / `000` | Substring | `2` / `3` / `4` / `4` | `001`: `q₃` (`00`) on `0` → **stays `q₃`**! |
+| Ends with `a` / `01` | Suffix | `2` / `3` | `01`: `q₂` on `0` → `q₁`; on `1` → `q₀` |
 
-```summary
-Pattern of length k → Starts with: k + 2 states (incl. dead) · Contains: k + 1 states · Ends with: k + 1 states.
-```
+*Pattern length `k ≥ 1` (`|Σ| ≥ 2`):* **Starts with:** `k + 2` *(incl. dead; unary = `k + 1`)* · **Contains / Ends with:** `k + 1`.
 
 ## 6. Parity, Length & Exact Counts
 
-Common GATE building blocks over `Σ = {a, b}`.
-
-| Language (Σ = {a, b}) | States | Accepting (F) |
-| :--- | :--- | :--- |
-| Odd length | `2` | `{odd}` |
-| Even length (incl. `ε`) | `2` | `{even}` (`q₀ ∈ F`) |
-| Length > 5 (`|w| > 5`) | `7` | `{|w| > 5}` |
-| Even `#a`'s | `2` | `{even a}` (`b` loops) |
-| Even `#a`'s **OR** odd `#b`'s | `4` | `{ee, eo, oo}` |
-| Even `#a`'s **AND** odd `#b`'s | `4` | `{eo}` |
-| `aⁿb` (`n ≥ 0`) | `3` | after `b` (dead on `a/b`) |
-| Exactly one `a` | `3` | seen 1 `a` (dead on 2nd) |
-
-```aside
-label: Note on ε.
-Since |ε| = 0 is even, ε is accepted by Even length, Even #a's, and Even #a's OR odd #b's (since 0 a's is even).
-```
-
-```summary
-Combine two independent parity conditions by tracking pairs — 2 × 2 = 4 states; only F changes between AND vs OR.
-```
+| Language (`Σ = {a, b}`) | States | Accepting (`F`) |
+| :--- | :---: | :--- |
+| Odd / Even length | `2` | `{odd}` / `{even}` (`ε ∈ even`) |
+| `\|w\| > k` *(e.g. `> 5`)* / `\|w\| ≥ k` | `k+2` / `k+1` | `{>5}` (`7` states) |
+| Even `#a`'s | `2` | `{even a}` (`b` loops; `ε ∈ L`) |
+| Even `#a` **OR** odd `#b` | `4` | `{ee, eo, oo}` (`ε ∈ L`) |
+| Even `#a` **AND** odd `#b` | `4` | `{eo}` (`ε ∉ L`) |
+| `aⁿb` (`n ≥ 0`) | `3` | after `b` (`a,b → dead`) |
+| Exactly one `a` (`bⁿabᵐ`) | `3` | seen 1 `a` (`2nd a → dead`) |
+| At least two `a`'s | `3` | `{≥ 2a}` (`a,b` loop) |
+| At most two `a`'s | `4` | `{0a, 1a, 2a}` (`3rd a → dead`, `ε ∈ L`) |
 
 ## 7. Modulo & Decimal Divisibility
 
-Remainder states let a finite machine track arbitrary-length divisibility.
-
-- **Length mod 3 = 0:** 3 states (`R₀, R₁, R₂`); cycle on `a, b`; `F = {R₀}`.
-- **`#a(w)` mod 3 = 0:** 3 states; `a` cycles `0 → 1 → 2 → 0`; `b` self-loops everywhere.
-- **Binary divisible by `k`:** From remainder `r` reading bit `b`, transition to **`(2r + b) mod k`** (assume `ε` accepted unless stated otherwise).
+- **`|w| mod 3 = 0`:** 3 states (`R₀` final); both `a, b` advance `0→1→2→0`.
+- **`#a(w) mod 3 = 0`:** 3 states (`R₀` final); `a` cycles `0→1→2→0`; `b` loops.
+- **Base-`B` divisible by `k`:** **`δ(r, d) = (B·r + d) mod k`** (binary `B = 2`: `(2r + b) mod k`).
 
 ```figure
 id: dfa_mod3_binary
-caption: Figure 3 — Binary strings divisible by 3 (assuming ε accepted). Rule: δ(r, b) = (2r + b) mod k.
+caption: Figure 3 — Binary strings divisible by 3 (assuming ε accepted). Concrete check: 1|0 = 2, 1|1 = 3≡0, 10|0 = 4≡1, 10|1 = 5≡2.
 ```
 
 ```aside
-label: Watch out.
+label: Decimal(ε) & non-minimal mod-4 trap!
 tone: warn
-For decimal divisibility, the k-state remainder DFA is NOT guaranteed to be minimal (e.g., binary divisible by 4 has redundant states!). Always construct the DFA first, then minimize.
+(1) **`Decimal(ε)` is UNDEFINED** — exams must specify whether `ε` is accepted (if rejected, add a separate non-final start state!).
+(2) The `k`-state remainder DFA is **NOT always minimal**: binary mod `4` has **`Rem 1 ≡ Rem 3`** (`0→Rem 2, 1→Rem 3`), merging into **3 minimal states** (if `ε` accepted) or **4 states** (if `ε` rejected)!
 ```
 
 ```quiz
@@ -177,8 +129,10 @@ q: In the binary mod-3 DFA above, what is δ(R₂, 0)?
 a | R₀ | (2×2 + 0) mod 3 = 4 mod 3 = 1, not 0.
 *b | R₁ | Correct! (2×2 + 0) mod 3 = 4 mod 3 = 1 → state R₁.
 c | R₂ | δ(R₂, 1) = (2×2 + 1) mod 3 = 2 (R₂). On bit 0 it goes to R₁.
+explain: Appending bit `0` shifts binary value left (multiplies by 2) and adds `0`: from `Rem 2` (e.g., `10₂ = 2`), appending `0` yields `100₂ = 4`, and `4 mod 3 = 1` → **`R₁`**.
+trap: Formula `δ(r, b) = (2r + b) mod k` works for *every* base-2 divisibility DFA — always minimize afterward!
 ```
 
 ```summary
-End of Lecture 2A. Switch to the Short Note for rapid recall.
+End of Lecture 2A. Practice all 15 checks & designs in the Practice deck, then open the Short Note.
 ```
