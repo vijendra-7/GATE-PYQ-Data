@@ -24,6 +24,11 @@ One test—every non-trivial FD X → A has a superkey LHS or a prime RHS—capt
 
 ## 2. All Violation Shapes & Prime-Attribute Exceptions
 
+```figure
+id: dbms_6cd_3nf_violation_venn
+caption: Figure 1 — Every 2NF violation is a 3NF violation, so 3NF ⊂ 2NF ⊂ 1NF.
+```
+
 | Non-Trivial FD Shape | Allowed in 3NF? | Reason |
 | --- | --- | --- |
 | `Superkey → Anything` | Yes | Satisfies condition (a) |
