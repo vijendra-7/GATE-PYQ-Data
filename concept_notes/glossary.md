@@ -1069,3 +1069,89 @@ subject: DBMS
 An outer join (`R ⟗ S`) that equals `(R ⟕ S) ∪ (R ⟖ S)`, preserving matched pairs plus dangling [[Tuple]]s from **both** `R` and `S`.
 example: For `R(name, phone) = {(A,B),(C,D)}` and `S(name, email) = {(A,F),(G,H)}`, yields `(A,B,F)`, `(C,D,NULL)`, `(G,NULL,H)`.
 trap: Commutative on matching rows up to column ordering, unlike `⟕` and `⟖`.
+
+## Tuple Relational Calculus
+subject: DBMS
+A declarative, nonprocedural query language based on a subset of First-Order Logic, expressed as `{ t | P(t) }`, describing desired tuples without specifying evaluation steps or operation order.
+example: `{ S | S ∈ Sailors ∧ S.rating > 7 }` returns all sailors with rating strictly above 7.
+trap: Pure TRC forbids Relational Algebra operators (`π, σ, ⋈, ×`) and uses set semantics (duplicates eliminated).
+
+## Tuple Variable
+subject: DBMS
+A variable in TRC that takes entire tuples of a particular relation schema as values, one tuple at a time, with field access written `t.A` or `t[A]`.
+example: In `t ∈ r ∧ t.B = 17`, `t` holds one row of `r` per evaluation and `t.B` reads column `B`.
+trap: Always qualify attributes with their tuple variable (`t.B`, not bare `B`).
+
+## Declarative Query Language
+subject: DBMS
+A query language in which the user specifies only *what* data is desired, leaving the DBMS query optimizer to choose *how* and in what order to compute it.
+example: TRC (and SQL) are declarative; Relational Algebra is procedural.
+trap: Do not expect operation ordering arrows or intermediate tables inside a TRC formula.
+
+## Procedural Query Language
+subject: DBMS
+A query language in which the user specifies both *what* data is wanted and *how* (the sequence of operations) to compute it, like a recipe or algorithm.
+example: `π_A(σ_{B=10}(r))` in Relational Algebra explicitly applies `σ` before `π`.
+trap: Equating RA and TRC means comparing expressive power, not evaluation style.
+
+## Way-1 (TRC-1)
+subject: DBMS
+Instructor shorthand for the *Logic → Result* style of writing TRC (Navathe convention): range over source tuples on the RHS and emit desired columns or tuple pairs on the LHS.
+example: `{ t.A | t ∈ r }` for projection; `{ t₁, t₂ | t₁ ∈ A ∧ t₂ ∈ B }` for cross product.
+trap: Course-specific naming — textbooks do not use the label "TRC-1", though GATE uses this syntax directly.
+
+## Way-2 (TRC-2)
+subject: DBMS
+Instructor shorthand for the *Result → Logic* style of writing TRC (Korth & Ramakrishnan convention): keep strictly one free tuple variable `t` on the LHS and bind all source variables on the RHS using `∃` or `∀`.
+example: `{ t | ∃ x ∈ r (t.A = x.A ∧ x.B = 10) }` for `π_A(σ_{B=10}(r))`.
+trap: Any attribute written on `t` enters the output schema — filter discarded columns on `x`, never on `t`.
+
+## Free Variable
+subject: DBMS
+A tuple variable appearing in a TRC formula that is not bound by any quantifier (`∃` or `∀`); its values form the query's output tuples.
+example: In `{ t | ∃ x ∈ r (x.A = t.A) }`, `t` is free and `x` is bound.
+trap: Way-2 permits strictly one free variable (`t`); Way-1 cross product and join allow two (`t₁, t₂`).
+
+## Bound Variable
+subject: DBMS
+A tuple variable scoped under an existential (`∃`) or universal (`∀`) quantifier on the RHS of a TRC query, acting as a local placeholder.
+example: In `(∃ x ∈ r (…)) ∨ (∃ x ∈ s (…))`, both `x` variables are bound in independent scopes.
+trap: Do not confuse variable reuse across disjoint quantified scopes with sharing one outer quantifier.
+
+## Universal Quantifier
+subject: DBMS
+The First-Order Logic symbol `∀` ("for all"), asserting that a predicate holds for every tuple in a specified range or relation.
+example: `{ t.sal | t ∈ salary ∧ ∀ x ∈ salary (t.sal ≥ x.sal) }` finds the maximum salary.
+trap: Always expand bounded `∀ x ∈ r (P(x))` with implication `→` (or `¬(x ∈ r) ∨ P(x)`), never with `∧`.
+
+## Existential Quantifier
+subject: DBMS
+The First-Order Logic symbol `∃` ("there exists"), asserting that at least one tuple in a specified range satisfies a predicate.
+example: `{ t | ∃ x ∈ r (t.A = x.A) }` keeps `t.A` if at least one row `x ∈ r` matches it.
+trap: Always expand bounded `∃ x ∈ r (P(x))` with conjunction `∧`, never with `→`.
+
+## Bounded Quantifier
+subject: DBMS
+A shorthand quantifier restricting a variable directly to a relation or set, written `∀ x ∈ r (P(x))` or `∃ x ∈ r (P(x))`.
+example: `∀ x ∈ Human (mortal(x))` expands to `∀ x (Human(x) → mortal(x))`.
+trap: Never mix `∈` and predicate syntax as `∀ x ∈ Human(x)`.
+
+## Safe Query
+subject: DBMS
+A TRC query guaranteed to return a finite set of tuples drawn from the active database domain (independent of the infinite underlying attribute domain).
+example: Adding `∃ y ∈ salary (t.sal = y.sal)` turns `{ t | ∀ x ∈ salary (t.sal ≥ x.sal) }` from unsafe into safe.
+trap: Unguarded `∀ x ∈ S (t.sal ≥ x.sal)` and unguarded division when `S = ∅` both return infinite results.
+
+## De Morgan's Law for Quantifiers
+subject: DBMS
+The FOL equivalence rules `¬(∃ x P(x)) ≡ ∀ x (¬P(x))` and `¬(∀ x P(x)) ≡ ∃ x (¬P(x))`, which also flip inner `∧` and `∨` connectives.
+example: `¬(∃ y ∈ s (y.A = t.A ∧ y.B = t.B)) ≡ ∀ y ∈ s (y.A ≠ t.A ∨ y.B ≠ t.B)`.
+trap: Forgetting to flip `∧` to `∨` inside `r − s` destroys valid tuples that match `s` on only one attribute.
+
+## Implication Equivalence
+subject: DBMS
+The propositional and FOL identity `P → Q ≡ ¬P ∨ Q`, used to rewrite bounded universal quantifiers without implication arrows.
+example: `∀ x (Human(x) → mortal(x)) ≡ ∀ x (¬Human(x) ∨ mortal(x))`.
+trap: Reversing to `mortal(x) → Human(x)` changes the meaning completely (converse fallacy).
+
+---
