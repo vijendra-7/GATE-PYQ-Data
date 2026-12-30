@@ -218,6 +218,18 @@ A 1NF relation where **every non-prime attribute** is fully dependent on **every
 example: `Invoice(inv_no, line_no, prod_no, prod_desc, qty)` with `prod_no → prod_desc` IS in 2NF (`NP → NP` is allowed!).
 trap: Partial FDs to **prime** attributes are 100% legal in 2NF (e.g., Codd P90); **C1** (`NP=∅`) and **C2** (`|CK|=1`) guarantee 2NF!
 
+## Third Normal Form
+subject: DBMS
+A 1NF relation where, for every non-trivial FD `X → A` (`A ∉ X`), either **`X` is a Superkey** or **`A` is a Prime attribute**; equivalently, in 2NF with no non-prime attribute transitively dependent on any Candidate Key.
+example: `R(A, B, C, D)` with `{A → BCD, BC → AD, D → B}` (CKs `{A, BC}`, non-prime `{D}`) IS in 3NF because `B` is prime.
+trap: Codd checked only the PK, whereas GATE checks **every CK**; `Non-Prime → Prime` and transitive chains landing on **prime** attributes never violate 3NF!
+
+## Boyce-Codd Normal Form
+subject: DBMS
+A stricter normal form than 3NF requiring that for every non-trivial FD `X → A` (`A ∉ X`), **`X` must be a Superkey** (removing 3NF's prime-attribute RHS exception).
+example: `R(A, B, C, D)` with `{A → BCD, BC → AD, D → B}` passes 3NF but fails BCNF because `D` is not a superkey in `D → B`.
+trap: Every BCNF relation is in 3NF (`BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF`), and every 2-attribute relation is automatically in BCNF.
+
 ## Simple FD
 subject: DBMS
 A functional dependency with a **single attribute on the RHS** (`X → y`), obtained via RHS decomposition.
