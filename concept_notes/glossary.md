@@ -1293,3 +1293,15 @@ subject: DBMS
 The historical naming inversion between Relational Algebra and SQL: SQL SELECT implements RA projection (π, choosing columns), while SQL WHERE implements RA selection (σ, choosing rows).
 example: SELECT sname, age FROM Sailors WHERE rating > 7  ≡  π(sname, age)(σ(rating > 7)(Sailors)) on unique rows.
 trap: Never confuse SQL's SELECT keyword with the Relational Algebra σ operator.
+
+## Proper Subtraction
+subject: DBMS
+Truncated subtraction (monus) defined as `max(0, m − n)`, used by SQL `EXCEPT ALL` so a tuple appearing fewer times in the left table than the right table simply has count `0`.
+example: If `orange` appears 1 time in `Bag1` and 2 times in `Bag2`, its count in `Bag1 EXCEPT ALL Bag2` is `max(0, 1 − 2) = 0`.
+trap: Never return negative row counts when applying `EXCEPT ALL` to values unique to the second relation.
+
+## MINUS
+subject: DBMS
+Oracle SQL (and certain DBMS dialects) keyword equivalent to standard SQL `EXCEPT` for set difference.
+example: `Q1 MINUS Q2` returns distinct rows present in `Q1` and absent from `Q2`.
+trap: Standard SQL and textbook queries write `EXCEPT`; recognize `MINUS` as identical in GATE questions.
