@@ -997,3 +997,45 @@ subject: DBMS
 A unary Relational Algebra operator (`ρ`, pronounced "rho") that renames a relation (`ρ_S(R)`), its attributes (`ρ_(B₁,…,Bₙ)(R)`), or both (`ρ_{S(B₁,…,Bₙ)}(R)`) without changing any tuples.
 example: `π_{R.uid1, R.uid2}(σ_{R.uid1=S.uid2 ∧ R.uid2=S.uid1}(ρ_R(T) × ρ_S(T)))` finds mutual Twitter follows (true friends).
 trap: Essential for **self-joins** (`T × ρ_{T₂}(T)`) where a table must be paired with a copy of itself.
+
+## Self-Join
+subject: DBMS
+Joining or taking the cross-product of a relation with a renamed copy of itself to compare two or more rows from the same table.
+example: Finding Twitter users following at least two distinct users via `ρ_{T1}(Twitter) × ρ_{T2}(Twitter)`.
+trap: Requires `T1.u2 ≠ T2.u2` to prevent a row from trivially matching itself.
+
+## Derived Operator
+subject: DBMS
+A relational algebra operator definable solely using the 6 basic operators (`σ, π, ∪, −, ρ, ×`), adding convenience but zero extra expressive power.
+example: `∩`, Theta Join, Equi-Join, Natural Join, and Division (`÷`).
+trap: Adding derived operators never allows writing a query that was impossible with the 6 core operators.
+
+## Conditional Join
+subject: DBMS
+Binary derived operator `R ⋈_c S ≡ σ_c(R × S)` (also called Theta Join `R ⋈_θ S`) pairing tuples that satisfy any comparison condition `c`.
+example: `r ⋈_{B < D} s` outputs 3 rows and drops dangling row `(7, 8, 9)`.
+trap: Retains the full `R × S` schema with prefixed duplicate attribute names.
+
+## Equi-Join
+subject: DBMS
+Special case of Conditional Join whose condition contains only equality (`=`) comparisons between chosen attributes.
+example: `T1 ⋈_{T1.P = T3.A} T3` outputs 3 rows and 6 columns.
+trap: Unlike Natural Join, Equi-Join keeps both copies of equated columns and works on differently named columns.
+
+## Dangling Tuple
+subject: DBMS
+A row in `R` or `S` that fails to pair with any row of the other relation under an inner join condition.
+example: In `S1 ⋈_{S1.sid < R1.sid} R1`, both `(58, Rusty, 10, 35.0)` and `(22, 101, 10/10/96)` are dangling.
+trap: Always check *both* input relations when counting dangling rows.
+
+## Outer Join
+subject: DBMS
+A join variant that retains dangling tuples by padding missing attributes from the other side with NULLs.
+example: Mentioned alongside Inner Joins as the remedy for dropped rows in `r ⋈_{B < D} s`.
+trap: Detailed left/right/full outer join rules are covered in later join lectures.
+
+## Division Operator
+subject: DBMS
+Binary derived operator `R ÷ S` (valid when `∅ ⊂ attrs(S) ⊂ attrs(R)`) returning the largest relation `Q` on `attrs(R) − attrs(S)` with `Q × S ⊆ R`.
+example: `A(sno, pno) ÷ B2(pno)` with `B2 = {p2, p4}` yields `{s1, s4}`.
+trap: Expresses "for ALL tuples in S", not "only S" and not "at least one in S"; non-maximal subsets are wrong.
