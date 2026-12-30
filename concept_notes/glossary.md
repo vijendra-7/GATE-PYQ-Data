@@ -871,3 +871,15 @@ subject: DBMS
 A functional dependency `X → A` (single-attribute RHS) in `F` that is already logically implied by `F − { X → A }`, i.e., `A ∈ X⁺` computed in `F − { X → A }`.
 example: In `F = { E → G, E → S, G → S }`, `E → S` is redundant because in `{ E → G, G → S }`, `E⁺ = { E, G, S }` contains `S`.
 trap: Always remove `X → A` FIRST before computing `X⁺` — opposite to the LHS extraneous attribute test.
+
+## Multivalued Dependency
+subject: DBMS
+A constraint (MVD) that arises when a single relation combines more than one independent many-to-many relationship, forcing independent attribute sets to appear in all combinations (Cartesian product).
+example: `Students(Sid, Cid, Movie)` repeats every course for every movie even with zero non-trivial FDs.
+trap: BCNF does NOT remove MVD-caused redundancy; 4NF is required (outside GATE syllabus).
+
+## 3NF Synthesis Algorithm
+subject: DBMS
+Bernstein's bottom-up algorithm that builds a decomposition from a minimal cover `Fc`, guaranteeing 3NF, lossless join, and dependency preservation simultaneously for every relation.
+example: Merge FDs in `Fc` by LHS, form `Xα` for each, add a CK of `R` if missing, and prune subset relations.
+trap: Never skip Step 4 (adding a CK of `R` if none of the Step 3 schemas contains one) — skipping it breaks losslessness!
