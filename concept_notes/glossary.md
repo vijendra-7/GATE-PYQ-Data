@@ -1155,3 +1155,27 @@ example: `∀ x (Human(x) → mortal(x)) ≡ ∀ x (¬Human(x) ∨ mortal(x))`.
 trap: Reversing to `mortal(x) → Human(x)` changes the meaning completely (converse fallacy).
 
 ---
+
+## Theta Outer Join
+subject: DBMS
+An outer join (`R ⟕_C / ⟖_C / ⟗_C S`) applied over an arbitrary predicate `C`, retaining qualified duplicate columns and padding unmatched rows across every column of the absent side.
+example: `U ⟗_{A > V.C} V` pads `(1,2,3)` with `(NULL, NULL, NULL)` for `(V.B, V.C, D)`.
+trap: Boundary equality (`3 < 3` or `7 > 7`) evaluates to false, which can leave rows dangling.
+
+## Bag Semantics
+subject: DBMS
+Multiset semantics in which a [[Relation]] may store identical duplicate [[Tuple]]s (used by default in SQL tables and in Ullman Chapter 5 exercises).
+example: `R = {(0,1),(2,3),(0,1),(2,4),(3,4)}` keeps both `(0,1)` rows, giving 10 rows in `R ⟗ S` instead of 8.
+trap: Always verify whether a question asks for bag counts or deduplicated set counts.
+
+## Early Selection
+subject: DBMS
+A query-optimization rewrite that pushes `σ` down to base [[Relation]]s before joins or [[Cartesian Product]]s to shrink intermediate row counts and comparison work.
+example: `π_{sname}(S ⋈ σ_{bid=103}(R))` performs 10 + 30 comparisons instead of 100 + 10 in `π_{sname}(σ_{bid=103}(S ⋈ R))`.
+trap: Only push predicates referencing attributes available in the target input [[Relation]].
+
+## Early Projection
+subject: DBMS
+A query-optimization rewrite that inserts `π` on only the required join/output [[Attribute]]s before the next join, eliminating duplicate join keys and unneeded columns.
+example: `π_{color}(B ⋈ π_{bid}(R ⋈ σ_{sname='Lubber'}(S)))` deduplicates repeated `bid` values before joining `Boats`.
+trap: Never drop an [[Attribute]] needed by an outer `σ`, `⋈`, or final `π`.
