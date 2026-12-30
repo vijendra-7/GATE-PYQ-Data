@@ -847,3 +847,27 @@ subject: DBMS
 The exact (necessary and sufficient) tableau test (Algorithm 7.2) for whether any decomposition `ρ = {R₁, …, Rₖ}` is lossless under FD set `F`.
 example: Start with `aⱼ` where `Aⱼ ∈ Rᵢ` and distinct `bᵢⱼ` elsewhere; enforce `X → Y` until a row becomes `(a₁…aₙ)` (lossless) or stops changing (lossy).
 trap: Always keep distinct subscripts `bᵢⱼ` and update every cell sharing a `b` label when equating it to `aⱼ`.
+
+## Minimal Cover
+subject: DBMS
+An irreducible set of functional dependencies `Fm` logically equivalent to a given FD set `F` (`Fm⁺ = F⁺`), such that every RHS has a single attribute (standard form) and removing any FD or any LHS attribute breaks equivalence. Need not be unique and need not have the smallest possible FD count.
+example: For `Pay(E, G, S)` with `F = { E → G, E → S, G → S }`, `Fm = { E → G, G → S }` is a minimal cover.
+trap: "Minimal" means inclusion-minimal (irreducible), NOT "minimum" (globally fewest FDs); different minimal covers of the same `F` can have different sizes.
+
+## Canonical Cover
+subject: DBMS
+A synonym for Minimal Cover (`Fc = Fm = irreducible FD set`). In Korth's convention, FDs sharing the same LHS are combined using the union rule after removing all redundancies; in Navathe's standard canonical form, each FD keeps a single attribute on the RHS.
+example: Given irreducible `{ A → B, A → C }`, Navathe writes `{ A → B, A → C }` while Korth writes `{ A → BC }`; both are valid minimal covers.
+trap: Do not treat canonical cover and minimal cover as distinct mathematical closures — they are equivalent representations.
+
+## Extraneous Attribute
+subject: DBMS
+An attribute inside an FD `α → β` of `F` that can be removed without changing `F⁺`. On the LHS (`A ∈ α`), `A` is extraneous iff `β ⊆ (α − { A })⁺` computed in the **full unmodified `F`**.
+example: In `F = { AB → C, A → B }`, `B` is extraneous in `AB → C` because `A⁺ = { A, B, C } ⊇ C` in `F`.
+trap: Never drop `α → β` before testing LHS extraneity (false negative), never replace it with `(α − { A }) → β` first (circular false positive), and never delete two extraneous attributes together without re-testing.
+
+## Redundant FD
+subject: DBMS
+A functional dependency `X → A` (single-attribute RHS) in `F` that is already logically implied by `F − { X → A }`, i.e., `A ∈ X⁺` computed in `F − { X → A }`.
+example: In `F = { E → G, E → S, G → S }`, `E → S` is redundant because in `{ E → G, G → S }`, `E⁺ = { E, G, S }` contains `S`.
+trap: Always remove `X → A` FIRST before computing `X⁺` — opposite to the LHS extraneous attribute test.
