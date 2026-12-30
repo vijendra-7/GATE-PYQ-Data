@@ -33,8 +33,8 @@ cols: RollNo | DeptCode | DeptOffice
 | [[Third Normal Form]] | Fail | `RollNo → DeptCode → DeptOffice` (`DeptCode` is non-prime and `DeptCode ↛ RollNo`) |
 
 ```figure
-id: dbms_6a_transitive_codd
-caption: Figure 1 — Indirect chain from a candidate key through a non-key determinant to a non-prime attribute (transitive FD).
+id: dbms_6cd_3nf_proof_flow
+caption: Figure 1 — Proof that any non-trivial (Not a Superkey) → (Non-Prime) FD causes either a partial dependency (2NF & 3NF) or a transitive dependency (3NF).
 ```
 
 ```summary
@@ -120,8 +120,13 @@ Contrapositive:  3NF  ⊂  2NF  ⊂  1NF
 Every relation that satisfies [[Third Normal Form]] is guaranteed to satisfy [[Second Normal Form]] and [[First Normal Form]] (assuming atomic domains). The reverse is false: a relation can pass 2NF while failing 3NF via Case 1, Case 3, or Case 4 above.
 
 ```figure
-id: dbms_5c_ck_vs_sk
-caption: Figure 2 — Minimality boundary separating candidate keys from strict superkeys; proper subsets of a CK can never be superkeys.
+id: dbms_6cd_3nf_violation_venn
+caption: Figure 2 — Dual Venn diagrams: 2NF violations ⊂ 3NF violations (left) and valid relations 3NF ⊂ 2NF ⊂ 1NF (right).
+```
+
+```figure
+id: dbms_6cd_3nf_violation_shapes
+caption: Figure 3 — All four non-superkey → non-prime 3NF violation shapes at a glance.
 ```
 
 **Worked Walkthrough — Checking a Mixed-LHS Violation:**
@@ -208,7 +213,7 @@ Test `R(A, B, C, D)` with `{ABD → C, A → B, AB → C, B → A}`:
 
 ```figure
 id: dbms_5c_ck_workflow
-caption: Figure 3 — Standard candidate-key discovery workflow executed in Step 1 before labeling prime vs. non-prime attributes.
+caption: Figure 4 — Standard candidate-key discovery workflow executed in Step 1 before labeling prime vs. non-prime attributes.
 ```
 
 ```summary
@@ -231,7 +236,7 @@ From the dependency diagram, the arrows are: `{C1, C3} → {C2, C4, C5}` (top ba
 
 ```figure
 id: dbms_6b_c1c5_diagram
-caption: Figure 4 — Dependency structure for the five-attribute R(C1, C2, C3, C4, C5) schema exhibiting both partial (C1 → C2) and transitive (C4 → C5) dependencies.
+caption: Figure 5 — Dependency structure for the five-attribute R(C1, C2, C3, C4, C5) schema exhibiting both partial (C1 → C2) and transitive (C4 → C5) dependencies.
 ```
 
 *Clean 3NF fix:* Decompose into `R1(C1, C2)`, `R2(C4, C5)`, and `R3(C1, C3, C4)`. All three are in 3NF (in fact BCNF), lossless, and dependency-preserving.
@@ -253,6 +258,11 @@ From the dependency diagram, there are **three** arrows: **`AB → D`** (top bar
 label: Watch out for thin top-bar arrows!
 tone: warn
 Because `AB → D` sits above the attribute boxes, missing it tricks you into treating `D` as an essential attribute and getting the wrong CK `{C, D, E}` instead of **`{C, E}`** — always trace both top and bottom edges!
+```
+
+```figure
+id: dbms_6cd_hw_abcde
+caption: Figure 6 — Full HW 2 schema diagram for R(A, B, C, D, E) showing the top bar AB → D and bottom arrows C → B and E → A (unique CK = {C, E}).
 ```
 
 *Clean 3NF fix:* Decompose into `R1(C, B)`, `R2(E, A)`, `R3(A, B, D)`, and `R4(C, E)` — all in 3NF/BCNF, lossless, and dependency-preserving.
