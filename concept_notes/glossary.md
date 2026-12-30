@@ -1203,3 +1203,93 @@ subject: DBMS
 The benchmark defined by E. F. Codd stating that a query language is relationally complete if it is at least as expressive as basic Relational Algebra (`{σ, Π, ×, ∪, ρ, −}`), equivalent to Safe TRC and Safe DRC.
 example: Codd's theorem proves `Safe DRC ≡ Safe TRC ≡ Relational Algebra`.
 trap: Do not confuse `Safe TRC` (`≡ RA`) with unrestricted `All TRC` (`> RA`).
+
+## SQL
+subject: DBMS
+Structured Query Language (pronounced "S-Q-L" or "sequel") — the standard declarative commercial language for defining schemas and querying/updating relational databases.
+example: SELECT sname FROM Sailors WHERE rating > 7;
+trap: SQL treats tables as multisets (bags) by default, not strict mathematical sets.
+
+## Multiset (Bag)
+subject: DBMS
+An unordered collection of elements in which duplicate occurrences are permitted and multiplicity (count of copies) is significant.
+example: {a, b, b} = {b, a, b} ≠ {a, a, b}; SQL table Member has 7 rows including two identical copies of (456, gov).
+trap: Comparing multisets ignores element order but strictly compares the frequency of every element.
+
+## Set Semantics
+subject: DBMS
+Query evaluation semantics where every collection contains strictly unique elements and duplicate tuples are automatically eliminated.
+example: Relational Algebra π(gid)(Member) and SQL SELECT DISTINCT gid FROM Member; both return 3 unique rows.
+trap: Pure Relational Algebra uses set semantics, so it is not always equivalent to SELECT without DISTINCT.
+
+## DISTINCT
+subject: DBMS
+An optional SQL SELECT keyword that removes duplicate tuples from the final multiset result, enforcing set semantics on the output.
+example: SELECT DISTINCT sname, age FROM Sailors; reduces S3 from 10 rows to 9 by collapsing duplicate (Horatio, 35.0).
+trap: DISTINCT applies to the entire projected tuple in the final output, never to a single column in isolation.
+
+## SELECT Clause
+subject: DBMS
+The mandatory SQL clause specifying the target column list (or `*` for all columns) to retain in the query output, plus optional DISTINCT and column aliases.
+example: SELECT S.name, E.cid FROM Students S, Enrolled E WHERE S.sid = E.sid;
+trap: Despite its name, SELECT performs Relational Algebra projection (π), not selection (σ).
+
+## FROM Clause
+subject: DBMS
+The mandatory SQL clause listing the input relations (with optional range variables) combined conceptually via Cartesian product.
+example: FROM Sailors S, Reserves R
+trap: Listing two tables R(A, B) and S(A, C, D) in FROM computes a Cartesian product (5 columns with SELECT *), not a natural join (4 columns).
+
+## WHERE Clause
+subject: DBMS
+The optional SQL clause specifying boolean filter conditions (combined with AND, OR, NOT) that tuples must satisfy to survive into the output.
+example: WHERE S.sid = R.sid AND R.bid = 103
+trap: WHERE performs Relational Algebra selection (σ) — filtering rows — not SELECT.
+
+## SFW Query (SPJ Query)
+subject: DBMS
+A basic SELECT–FROM–WHERE SQL query (also called Select–Project–Join) corresponding conceptually to π(σ(R₁ × R₂ × ... × Rₘ)).
+example: SELECT S.sname FROM Sailors S, Reserves R WHERE S.sid = R.sid AND R.bid = 103;
+trap: SFW corresponds closely to π(σ(×)) but differs whenever duplicate tuples arise without DISTINCT.
+
+## Conceptual Evaluation
+subject: DBMS
+The human-friendly 4-step semantic model (FROM cross product → WHERE filter → SELECT projection → optional DISTINCT) used to determine the exact output of an SQL query.
+example: On S4 × R3 (6 rows), filtering leaves 1 row (58, rusty, ..., 103) and projection outputs rusty.
+trap: Real DBMS engines rarely materialize the full cross product; conceptual evaluation guarantees correctness, not speed.
+
+## Query Optimization
+subject: DBMS
+The DBMS process of rewriting an internal query representation into an equivalent plan with lower execution cost while preserving the exact same output.
+example: Rewriting π(S.name, E.cid)(S ⋈(sid, grade='B') E) into π(S.name, cid)(S ⋈ σ(grade='B')(E)).
+trap: Pushing filters before joins drastically shrinks intermediate rows without changing query semantics.
+
+## Extended Relational Algebra
+subject: DBMS
+An extension of classical Relational Algebra that supports practical SQL features such as multisets (bags) rather than strictly sets.
+example: DBMS compilers convert SQL Q₁ into Extended RA Q₂ and optimize it to Q₃ before execution.
+trap: Pure Relational Algebra cannot directly represent duplicate-preserving SQL queries without bag extensions.
+
+## Alias (AS Keyword)
+subject: DBMS
+An alternative name introduced with the optional, case-insensitive AS keyword for either a relation in FROM (range variable) or an output column header in SELECT.
+example: SELECT sname AS Reserved_Sailors FROM Sailors S, Reserves R WHERE S.sid = R.sid;
+trap: Multi-word column aliases containing spaces require double quotes in standard SQL (e.g., "Reserved Sailors").
+
+## Key Integrity Constraint
+subject: DBMS
+The rule requiring every value of a Primary Key or Candidate Key column set to be unique across all tuples in a relation.
+example: In SQL, declaring AB as Primary Key prevents duplicate AB pairs and ensures uniqueness alongside Entity Integrity (NOT NULL).
+trap: Key integrity applies inside a single relation; it does not stop duplicates after a 1-to-many join on a foreign key side.
+
+## Case Insensitivity (SQL)
+subject: DBMS
+The SQL rule treating keywords, relation names, attribute names, and aliases identically regardless of letter case.
+example: WHERE, where, and wheRE are identical keywords; as, As, and aS are identical.
+trap: Characters inside string literal quotes ARE case-sensitive: 'FROM' ≠ 'from', and neither equals the keyword FROM.
+
+## Projection vs Selection (SQL Naming)
+subject: DBMS
+The historical naming inversion between Relational Algebra and SQL: SQL SELECT implements RA projection (π, choosing columns), while SQL WHERE implements RA selection (σ, choosing rows).
+example: SELECT sname, age FROM Sailors WHERE rating > 7  ≡  π(sname, age)(σ(rating > 7)(Sailors)) on unique rows.
+trap: Never confuse SQL's SELECT keyword with the Relational Algebra σ operator.
